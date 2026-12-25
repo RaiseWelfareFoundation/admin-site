@@ -1,29 +1,144 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
+import { Link, type LinkProps } from 'react-router'
+import type { Loadable } from '../lib/useApi'
 
-const BUTTON = 'rounded-full px-7 py-3 text-center font-semibold transition-colors disabled:opacity-50'
+const BUTTON = 'rounded-full text-center font-semibold transition-colors disabled:opacity-50'
 const VARIANTS = {
   primary: 'bg-brand text-white hover:bg-brand-dark',
   outline: 'border border-white text-white hover:bg-white/10',
+  chip: 'border border-brand bg-white text-brand hover:bg-rose-soft',
+}
+const SIZES = { normal: 'px-7 py-3', small: 'px-4 py-1.5 text-sm' }
+
+type ButtonProps = ComponentProps<'button'> & { variant?: keyof typeof VARIANTS; size?: keyof typeof SIZES }
+export function Button({ variant = 'primary', size = 'normal', className = '', ...props }: ButtonProps) {
+  return <button type="button" className={`${BUTTON} ${VARIANTS[variant]} ${SIZES[size]} ${className}`} {...props} />
 }
 
-export function Button({ variant = 'primary', className = '', ...props }: ComponentProps<'button'> & { variant?: keyof typeof VARIANTS }) {
-  return <button type="button" className={`${BUTTON} ${VARIANTS[variant]} ${className}`} {...props} />
+export function TextLink({ className = '', ...props }: LinkProps) {
+  return <Link className={`font-semibold text-brand hover:text-brand-dark ${className}`} {...props} />
 }
 
 export function Card({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-5 rounded-2xl bg-white p-8">{children}</div>
 }
 
+export function Panel({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <section className="flex min-w-0 flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+      {title && <h2 className="text-xl">{title}</h2>}
+      {children}
+    </section>
+  )
+}
+
+const INPUT = 'w-full rounded-xl border border-field bg-white px-3.5 py-2.5 text-base placeholder:text-field'
+
 export function TextField({ label, ...props }: ComponentProps<'input'> & { label: string }) {
   const id = useId()
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[15px] font-semibold">{label}</label>
-      <input id={id} required className="w-full rounded-xl border border-field bg-white px-3.5 py-2.5 text-base placeholder:text-field" {...props} />
+      <input id={id} required className={INPUT} {...props} />
     </div>
   )
 }
 
+export function SelectField({ label, ...props }: ComponentProps<'select'> & { label: string }) {
+  const id = useId()
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[15px] font-semibold">{label}</label>
+      <select id={id} className={INPUT} {...props} />
+    </div>
+  )
+}
+
+export function TextArea({ label, ...props }: ComponentProps<'textarea'> & { label: string }) {
+  const id = useId()
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[15px] font-semibold">{label}</label>
+      <textarea id={id} rows={4} className={INPUT} {...props} />
+    </div>
+  )
+}
+
+export function Checkbox({ label, ...props }: ComponentProps<'input'> & { label: string }) {
+  return (
+    <label className="flex items-center gap-2.5 text-[15px]">
+      <input type="checkbox" value="1" className="size-5 accent-brand" {...props} />
+      {label}
+    </label>
+  )
+}
+
+export function Fields({ children }: { children: ReactNode }) {
+  return <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>
+}
+
 export function ErrorNotice({ children }: { children: ReactNode }) {
   return <div role="alert" className="rounded-xl border border-brand bg-rose-soft px-4 py-3 text-base text-brand-dark">{children}</div>
+}
+
+export function Success({ children }: { children: ReactNode }) {
+  return <div role="status" className="rounded-xl bg-success-soft px-4 py-3 text-base font-semibold text-success">{children}</div>
+}
+
+export function Badge({ tone, children }: { tone: 'good' | 'wait' | 'bad' | 'plain'; children: ReactNode }) {
+  const tones = { good: 'bg-success-soft text-success', wait: 'bg-gold-soft text-gold-ink', bad: 'bg-rose-soft text-brand', plain: 'bg-line text-ink' }
+  return <span className={`inline-block rounded-full px-3 py-0.5 text-sm font-semibold whitespace-nowrap ${tones[tone]}`}>{children}</span>
+}
+
+export function Async<T>({ state, children }: { state: Loadable<T>; children: (data: T) => ReactNode }) {
+  switch (state.status) {
+    case 'loading':
+      return <p role="status" className="py-4 text-muted">লোড হচ্ছে…</p>
+    case 'error':
+      return <ErrorNotice>{state.error.message}</ErrorNotice>
+    case 'ready':
+      return children(state.data)
+  }
+}
+
+export function PageTitle({ title, text, children }: { title: string; text: string; children?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <title>{`${title} – অ্যাডমিন`}</title>
+      <div><h1 className="text-3xl">{title}</h1><p className="text-base text-muted">{text}</p></div>
+      {children}
+    </div>
+  )
+}
+
+export function Tabs<T extends string>({ options, value, onChange }: { options: { value: T; label: string }[]; value: T; onChange: (value: T) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((option) => (
+        <Button key={option.value} size="small" variant={option.value === value ? 'primary' : 'chip'} aria-pressed={option.value === value} onClick={() => onChange(option.value)}>{option.label}</Button>
+      ))}
+    </div>
+  )
+}
+
+export function Table({ head, empty, children }: { head: string[]; empty: boolean; children: ReactNode }) {
+  if (empty) return <p className="text-muted">এখানে কিছু নেই।</p>
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-[15px] [&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-3 [&_td]:align-top [&_th]:px-3 [&_th]:py-2.5">
+        <thead className="bg-rose-soft text-brand-dark"><tr>{head.map((title) => <th key={title} scope="col" className="whitespace-nowrap">{title}</th>)}</tr></thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  )
+}
+
+export function Pagination({ page, lastPage, onChange }: { page: number; lastPage: number; onChange: (page: number) => void }) {
+  if (lastPage <= 1) return null
+  return (
+    <nav aria-label="পাতা" className="flex justify-center gap-3">
+      <Button size="small" variant="chip" disabled={page <= 1} onClick={() => onChange(page - 1)}>← আগের</Button>
+      <Button size="small" variant="chip" disabled={page >= lastPage} onClick={() => onChange(page + 1)}>পরের →</Button>
+    </nav>
+  )
 }

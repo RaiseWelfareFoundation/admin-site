@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { api, asApiError } from '../lib/api'
+import { api, asApiError, SESSION_ENDED } from '../lib/api'
 import type { Data, SessionUser } from '../lib/types'
 import { SessionContext } from './context'
 
@@ -13,6 +13,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       ({ data }) => settle(data),
       () => settle(null),
     )
+  }, [])
+
+  useEffect(() => {
+    const end = () => setUser(null)
+    window.addEventListener(SESSION_ENDED, end)
+    return () => window.removeEventListener(SESSION_ENDED, end)
   }, [])
 
   const signOut = useCallback(async () => {

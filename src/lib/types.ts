@@ -1,3 +1,11 @@
+/** Money arrives as text ("1250.50") and stays text: a JavaScript number would be a float. */
+export type Money = string
+
+export type ProjectStatus = 'upcoming' | 'ongoing' | 'completed' | 'cancelled'
+export type ProjectCategory = 'education' | 'service' | 'relief' | 'dawah' | 'general'
+export type AccountType = 'bank' | 'bkash' | 'nagad' | 'cash' | 'gateway' | 'other'
+export type SourceType = 'individual' | 'mosque' | 'event' | 'online' | 'opening' | 'other'
+
 export interface SessionUser {
   id: number
   full_name: string | null
@@ -12,4 +20,179 @@ export interface SessionUser {
 
 export interface Data<T> {
   data: T
+}
+export interface Page<T> extends Data<T[]> {
+  meta: { current_page: number; last_page: number; total: number }
+}
+
+export interface Options {
+  projects: { id: number; code: string; title: string }[]
+  accounts: { id: number; code: string; name: string }[]
+}
+
+interface Person {
+  full_name: string | null
+  mobile: string | null
+}
+
+export interface Payment {
+  id: number
+  created_at: string
+  donor: Person & { id: number }
+  is_anonymous: boolean
+  project_title: string
+  account_name: string | null
+  trx_id: string | null
+  amount: Money
+  status: 'pending' | 'success' | 'rejected' | 'failed' | 'refunded'
+  is_trx_repeated: boolean
+  verified_by: string | null
+  completed_at: string | null
+  reject_reason: string | null
+  income_id: number | null
+  receipt_no: string | null
+}
+export interface PaymentPage extends Page<Payment> {
+  waiting: { pending: number; pending_amount: Money }
+}
+
+export interface Income {
+  id: number
+  receipt_no: string
+  received_on: string
+  amount: Money
+  overhead_amount: Money
+  project: { id: number; code: string; title: string }
+  account_name: string
+  donor: Person & { id: number }
+  is_anonymous: boolean
+  source_type: SourceType
+  trx_id: string | null
+  pending_log_no: string | null
+  note: string | null
+  proof_ids: number[]
+  created_by: string | null
+  is_mine: boolean
+  voided_at: string | null
+  voided_by: string | null
+  void_reason: string | null
+}
+export interface IncomePage extends Page<Income> {
+  total_amount: Money
+}
+
+export interface PendingCollection {
+  id: number
+  log_no: string
+  collected_on: string
+  held_by: Person
+  donor: Person | null
+  project_id: number | null
+  project_title: string | null
+  source_type: SourceType
+  amount: Money
+  deposited: Money | null
+  remaining: Money | null
+  status: 'open' | 'partial' | 'settled' | 'voided'
+  note: string | null
+  void_reason: string | null
+}
+
+export interface Project {
+  id: number
+  code: string
+  title: string
+  kind: 'project' | 'fund'
+  category: ProjectCategory
+  status: ProjectStatus
+  location: string | null
+  summary: string | null
+  start_date: string | null
+  end_date: string | null
+  budget: Money
+  overhead_applicable: boolean
+  is_restricted: boolean
+  is_operating_fund: boolean
+  is_public: boolean
+  income: Money
+  overhead_allocated: Money
+  overhead_received: Money
+  spent: Money
+  available: Money
+  cover_file_id: number | null
+}
+export interface ProjectNews {
+  id: number
+  title: string
+  body: string | null
+  published_on: string
+}
+export interface ProjectDetails extends Project {
+  description: string | null
+  updates: ProjectNews[]
+}
+
+export interface GalleryItem {
+  id: number
+  kind: 'photo' | 'video'
+  youtube_id: string | null
+  project_id: number | null
+  project_title: string | null
+  caption: string | null
+  taken_on: string | null
+  is_featured: boolean
+  is_public: boolean
+  sort_order: number
+}
+
+export interface Account {
+  id: number
+  code: string
+  name: string
+  type: AccountType
+  account_no: string | null
+  is_public: boolean
+  is_active: boolean
+  balance: Money
+  qr_file_id: number | null
+}
+
+export interface CommitteeMember {
+  id: number
+  full_name: string | null
+  mobile: string
+  designation: string
+  bio: string | null
+  term_from: string | null
+  term_to: string | null
+  sort_order: number
+  is_public: boolean
+  photo_file_id: number | null
+}
+
+export interface UserRow {
+  id: number
+  full_name: string | null
+  mobile: string
+  role_name: string
+  is_claimed: boolean
+  donations: number
+  total_given: Money
+  last_donation_on: string | null
+}
+
+export interface Receipt {
+  receipt_no: string
+  received_on: string
+  amount: Money
+  amount_in_words: string
+  donor_name: string | null
+  donor_mobile: string | null
+  project_title: string
+  method: AccountType
+  trx_id: string | null
+  check_url: string
+  check_code: string
+  is_valid: boolean
+  voided_on: string | null
 }

@@ -1,26 +1,17 @@
-import { useState } from 'react'
-import { Logo } from '../components/Logo'
-import { Button, ErrorNotice } from '../components/ui'
-import { asApiError } from '../lib/api'
+import { Link } from 'react-router'
+import { MENU } from '../components/menu'
+import { PageTitle } from '../components/ui'
 import type { SessionUser } from '../lib/types'
-import { useSession } from '../session/context'
 
-/** Placeholder until the admin pages are built: shows who is signed in. */
 export function HomePage({ user }: { user: SessionUser }) {
-  const { signOut } = useSession()
-  const [error, setError] = useState<string | null>(null)
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-brand-deep px-5 py-4 sm:px-8">
-        <Logo />
-        <Button variant="outline" onClick={() => void signOut().catch((caught: unknown) => setError(asApiError(caught).message))}>লগআউট</Button>
-      </header>
-      <main className="mx-auto flex max-w-3xl flex-col gap-5 px-5 py-12 sm:px-8">
-        {error && <ErrorNotice>{error}</ErrorNotice>}
-        <h1 className="text-3xl">আসসালামু আলাইকুম{user.full_name && `, ${user.full_name}`}</h1>
-        <p>ভূমিকা: <strong>{user.role_name}</strong></p>
-        <p className="text-muted">হিসাব ও ব্যবস্থাপনার পাতাগুলো পরের ধাপে এখানে যোগ হবে।</p>
-      </main>
+      <PageTitle title="ড্যাশবোর্ড" text={`আসসালামু আলাইকুম${user.full_name ? `, ${user.full_name}` : ''}`} />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {MENU.filter(({ permission }) => user.permissions.includes(permission)).map(({ to, label }) => (
+          <Link key={to} to={to} className="rounded-2xl border border-line bg-white p-6 font-semibold text-brand hover:shadow-lg">{label} →</Link>
+        ))}
+      </div>
     </>
   )
 }

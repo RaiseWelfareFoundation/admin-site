@@ -38,14 +38,22 @@ function csrfToken(): string {
   return cookie ? decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)) : ''
 }
 
+/** Sent when the API no longer knows us, for example after 30 idle minutes. */
+export const SESSION_ENDED = 'session-ended'
+
 async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let response: Response
   try {
     response = await fetch(BASE + path, {
       method,
       signal,
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-XSRF-TOKEN': csrfToken() },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: {
+        Accept: 'application/json',
+        'X-XSRF-TOKEN': csrfToken(),
+        // For a form with files the browser writes this header itself.
+        ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+      },
+      body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
     })
   } catch (error) {
     if (signal?.aborted) throw error
@@ -53,13 +61,18 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
   }
 
   const content: unknown = response.status === 204 ? undefined : await response.json().catch(() => null)
+  if (response.status === 401) window.dispatchEvent(new Event(SESSION_ENDED))
   if (!response.ok) throw toApiError(response.status, content)
   return content as T
 }
 
+export const fileUrl = (id: number) => `${BASE}/admin/files/${id}`
+export const galleryPhotoUrl = (id: number) => `${BASE}/admin/gallery/${id}/photo`
+
 export const api = {
   get: <T>(path: string, signal?: AbortSignal) => request<T>('GET', path, undefined, signal),
   post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, body),
+  patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
 }
 
 export function asApiError(error: unknown): ApiError {

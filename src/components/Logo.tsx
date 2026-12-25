@@ -1,6 +1,6 @@
 import { foundation } from '../lib/foundation'
 
-export function Logo() {
+export function Logo({ subtitle = 'অ্যাডমিন প্যানেল' }: { subtitle?: string }) {
   return (
     <div className="flex items-center gap-3.5 text-white">
       <svg viewBox="0 0 44 44" aria-hidden="true" className="size-12">
@@ -13,7 +13,7 @@ export function Logo() {
       </svg>
       <div className="leading-snug">
         <div className="font-serif text-[22px] font-bold">{foundation.name}</div>
-        <div className="text-sm text-gold">অ্যাডমিন প্যানেল</div>
+        <div className="text-sm text-gold">{subtitle}</div>
       </div>
     </div>
   )
