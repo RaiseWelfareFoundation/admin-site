@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Design tokens from docs/design. Use these names, not raw colours. */
+@theme {
+  --font-sans: 'Hind Siliguri', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Bengali', serif;
+
+  --color-brand: #8f1633;
+  --color-brand-dark: #5e0f22;
+  --color-brand-deep: #4a0c1b;
+  --color-brand-wine: #6b1226;
+  --color-brand-light: #a5384f;
+  --color-gold: #e9d49a;
+  --color-gold-dark: #b8913a;
+  --color-gold-soft: #f3e7c8;
+  --color-gold-ink: #5c4510;
+  --color-cream: #faf8f3;
+  --color-ink: #261b1e;
+  --color-muted: #5a4e51;
+  --color-line: #e1ddd0;
+  --color-field: #9a9686;
+  --color-rose-line: #e6cdd3;
+  --color-rose-soft: #f8ebee;
+  --color-rose-bar: #efd9de;
+  --color-rose-text: #f1d9df;
+  --color-success: #1f5a3c;
+  --color-success-soft: #ddefe5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-[17px] leading-[1.65] text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-bold text-brand-dark;
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-dark;
+  }
+}

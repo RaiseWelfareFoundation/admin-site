@@ -1,0 +1,30 @@
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { api, asApiError } from '../lib/api'
+import type { Data, SessionUser } from '../lib/types'
+import { SessionContext } from './context'
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<SessionUser | null>()
+
+  useEffect(() => {
+    // An answer to a sign-in that happened meanwhile wins over this first question.
+    const settle = (found: SessionUser | null) => setUser((current) => (current === undefined ? found : current))
+    api.get<Data<SessionUser>>('/admin/auth/me').then(
+      ({ data }) => settle(data),
+      () => settle(null),
+    )
+  }, [])
+
+  const signOut = useCallback(async () => {
+    try {
+      await api.post('/admin/auth/logout')
+    } catch (error) {
+      // 401: the session had ended already, which is what we want.
+      if (asApiError(error).status !== 401) throw error
+    }
+    setUser(null)
+  }, [])
+
+  const session = useMemo(() => ({ user, setUser, signOut }), [user, signOut])
+  return <SessionContext value={session}>{children}</SessionContext>
+}
