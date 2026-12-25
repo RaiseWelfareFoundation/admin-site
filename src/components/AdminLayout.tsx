@@ -5,14 +5,14 @@ import { publicSiteUrl } from '../lib/foundation'
 import type { SessionUser } from '../lib/types'
 import { useSession } from '../session/context'
 import { Logo } from './Logo'
-import { MENU } from './menu'
+import { menuFor } from './menu'
 import { Button, ErrorNotice } from './ui'
 
 export function AdminLayout({ user }: { user: SessionUser }) {
   const { signOut } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const items = MENU.filter(({ permission }) => user.permissions.includes(permission))
+  const items = menuFor(user)
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">

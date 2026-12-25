@@ -3,8 +3,11 @@ import { Navigate, Route, Routes } from 'react-router'
 import { AdminLayout } from './components/AdminLayout'
 import { ErrorNotice } from './components/ui'
 import { AccountsPage } from './pages/AccountsPage'
+import { ApproversPage } from './pages/ApproversPage'
 import { CommitteePage } from './pages/CommitteePage'
 import { DonorsPage } from './pages/DonorsPage'
+import { ExpensePage } from './pages/ExpensePage'
+import { ExpensesPage } from './pages/ExpensesPage'
 import { GalleryPage } from './pages/GalleryPage'
 import { HomePage } from './pages/HomePage'
 import { IncomesPage } from './pages/IncomesPage'
@@ -14,6 +17,8 @@ import { PendingPage } from './pages/PendingPage'
 import { ProjectPage } from './pages/ProjectPage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { ReceiptPage } from './pages/ReceiptPage'
+import { RequisitionPage } from './pages/RequisitionPage'
+import { RequisitionsPage } from './pages/RequisitionsPage'
 import type { SessionUser } from './lib/types'
 import { useSession } from './session/context'
 
@@ -32,6 +37,11 @@ function SignedIn({ user }: { user: SessionUser }) {
         <Route path="incomes" element={only('income.view', <IncomesPage mayEnter={may('income.create')} mayVoid={may('income.void')} />)} />
         <Route path="incomes/:id/receipt" element={only('income.view', <ReceiptPage />)} />
         <Route path="pending" element={only('pending.manage', <PendingPage mayDeposit={may('income.create') && may('income.view')} />)} />
+        <Route path="requisitions" element={<RequisitionsPage user={user} />} />
+        <Route path="requisitions/:id" element={<RequisitionPage user={user} />} />
+        <Route path="expenses" element={only('expense.view', <ExpensesPage mayRelease={may('expense.create')} />)} />
+        <Route path="expenses/:id" element={only('expense.view', <ExpensePage mayExplain={may('expense.itemize')} mayVoid={may('expense.void')} mayAddCategory={may('settings.manage')} />)} />
+        <Route path="approvers" element={only('approver.manage', <ApproversPage />)} />
         <Route path="accounts" element={only('account.manage', <AccountsPage />)} />
         <Route path="donors" element={only('user.manage', <DonorsPage maySeeIncome={may('income.view')} />)} />
         <Route path="committee" element={only('committee.manage', <CommitteePage />)} />

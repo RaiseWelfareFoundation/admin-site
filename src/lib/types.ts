@@ -28,6 +28,7 @@ export interface Page<T> extends Data<T[]> {
 export interface Options {
   projects: { id: number; code: string; title: string }[]
   accounts: { id: number; code: string; name: string }[]
+  expense_categories: { id: number; name: string }[]
 }
 
 interface Person {
@@ -195,4 +196,96 @@ export interface Receipt {
   check_code: string
   is_valid: boolean
   voided_on: string | null
+}
+
+export type RequisitionStatus = 'draft' | 'submitted' | 'approved' | 'rejected' | 'closed' | 'cancelled'
+export type Decision = 'pending' | 'approved' | 'rejected'
+
+export interface Requisition {
+  id: number
+  req_no: string
+  title: string
+  purpose: string
+  amount: Money
+  needed_by: string | null
+  status: RequisitionStatus
+  project: { id: number; code: string; title: string; is_restricted: boolean; available: Money }
+  available_after: Money
+  available_at_submit: Money | null
+  requested_by: string | null
+  is_mine: boolean
+  my_vote: Decision | null
+  approvals_needed: number
+  approvals_received: number
+  released: Money
+  returned: Money
+  remaining: Money
+  submitted_at: string | null
+  cancelled_at: string | null
+  cancelled_by: string | null
+  cancel_reason: string | null
+}
+export interface RequisitionPage extends Page<Requisition> {
+  counts: { submitted: number; submitted_amount: Money; approved: number; approved_remaining: Money; my_votes: number }
+}
+export interface RequisitionDetails extends Requisition {
+  approvals: { approver_id: number; full_name: string | null; decision: Decision; note: string | null; decided_at: string | null }[]
+  files: { id: number; mime_type: string }[]
+}
+
+interface Entry {
+  id: number
+  file_ids: number[]
+  created_by: string | null
+  is_mine: boolean
+  voided_at: string | null
+  voided_by: string | null
+  void_reason: string | null
+}
+export type ExpenseStatus = 'released' | 'partial' | 'settled'
+
+export interface Expense extends Entry {
+  voucher_no: string
+  requisition: { id: number; req_no: string; title: string; status: RequisitionStatus }
+  project_title: string
+  account_name: string
+  amount: Money
+  spent_on: string
+  released_to: string | null
+  reference_no: string | null
+  note: string | null
+  status: ExpenseStatus
+  itemized: Money
+  returned: Money
+  unexplained: Money
+}
+export interface ExpensePage extends Page<Expense> {
+  totals: Record<ExpenseStatus, { count: number; unexplained: Money }>
+}
+export interface ExpenseItem extends Entry {
+  category: string
+  description: string
+  vendor: string | null
+  item_date: string
+  amount: Money
+  receipt_no: string | null
+}
+export interface FundReturn extends Entry {
+  account_name: string
+  amount: Money
+  returned_on: string
+  note: string | null
+}
+export interface ExpenseDetails extends Expense {
+  items: ExpenseItem[]
+  returns: FundReturn[]
+}
+
+export interface Approver {
+  user_id: number
+  full_name: string | null
+  role_name: string
+  is_active: boolean
+  added_at: string
+  waiting?: number
 }

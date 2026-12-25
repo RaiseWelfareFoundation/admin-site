@@ -1,4 +1,4 @@
-import type { AccountType, Money, ProjectCategory, ProjectStatus, SourceType } from './types'
+import type { AccountType, ExpenseStatus, Money, ProjectCategory, ProjectStatus, RequisitionStatus, SourceType } from './types'
 
 const DIGITS = '০১২৩৪৫৬৭৮৯'
 const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর']
@@ -57,4 +57,30 @@ export const SOURCE_LABEL: Record<SourceType, string> = {
 export function today(): string {
   const now = new Date()
   return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-')
+}
+
+type Tone = 'good' | 'wait' | 'bad' | 'plain'
+
+export const REQUISITION_STATUS: Record<RequisitionStatus, { label: string; tone: Tone }> = {
+  draft: { label: 'খসড়া', tone: 'plain' },
+  submitted: { label: 'অনুমোদনের অপেক্ষায়', tone: 'wait' },
+  approved: { label: 'অনুমোদিত', tone: 'good' },
+  rejected: { label: 'প্রত্যাখ্যাত', tone: 'bad' },
+  closed: { label: 'বন্ধ', tone: 'plain' },
+  cancelled: { label: 'বাতিল', tone: 'bad' },
+}
+
+export const EXPENSE_STATUS: Record<ExpenseStatus, { label: string; tone: Tone }> = {
+  released: { label: 'বিবরণ বাকি', tone: 'bad' },
+  partial: { label: 'আংশিক বিবরণ', tone: 'wait' },
+  settled: { label: 'সম্পন্ন', tone: 'good' },
+}
+
+/** "2026-12-25 14:30:00" or ISO text: the day only. */
+export function day(moment: string): string {
+  return date(moment.slice(0, 10))
+}
+
+export function isZero(value: Money): boolean {
+  return /^-?0+(\.0+)?$/.test(value)
 }

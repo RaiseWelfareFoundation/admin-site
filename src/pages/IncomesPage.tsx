@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { Form, ReasonForm } from '../components/Form'
 import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, SelectField, Success, Table, TextField, TextLink } from '../components/ui'
 import { api, fileUrl } from '../lib/api'
+import { withoutEmptyFiles } from '../lib/formData'
 import { bn, date, money, SOURCE_LABEL, today } from '../lib/format'
 import type { Data, Income, IncomePage, Options, Page, PendingCollection, SourceType } from '../lib/types'
 import { useApi } from '../lib/useApi'
@@ -15,10 +16,7 @@ function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: 
   const [source, setSource] = useState<string>(log?.source_type ?? 'individual')
 
   async function save(values: FormData) {
-    // An empty file field would arrive as a file of zero bytes.
-    const proof = values.get('proof')
-    if (proof instanceof File && proof.size === 0) values.delete('proof')
-    onSaved((await api.post<Data<Income>>('/admin/incomes', values)).data)
+    onSaved((await api.post<Data<Income>>('/admin/incomes', withoutEmptyFiles(values))).data)
   }
 
   return (
