@@ -19,6 +19,13 @@ import { ProjectsPage } from './pages/ProjectsPage'
 import { ReceiptPage } from './pages/ReceiptPage'
 import { RequisitionPage } from './pages/RequisitionPage'
 import { RequisitionsPage } from './pages/RequisitionsPage'
+import { AuditPage } from './pages/AuditPage'
+import { ClosingPage } from './pages/ClosingPage'
+import { LedgerPage } from './pages/LedgerPage'
+import { ReportsPage } from './pages/ReportsPage'
+import { RolesPage } from './pages/RolesPage'
+import { TrailPage } from './pages/TrailPage'
+import { TransfersPage } from './pages/TransfersPage'
 import type { SessionUser } from './lib/types'
 import { useSession } from './session/context'
 
@@ -43,7 +50,14 @@ function SignedIn({ user }: { user: SessionUser }) {
         <Route path="expenses/:id" element={only('expense.view', <ExpensePage mayExplain={may('expense.itemize')} mayVoid={may('expense.void')} mayAddCategory={may('settings.manage')} />)} />
         <Route path="approvers" element={only('approver.manage', <ApproversPage />)} />
         <Route path="accounts" element={only('account.manage', <AccountsPage />)} />
-        <Route path="donors" element={only('user.manage', <DonorsPage maySeeIncome={may('income.view')} />)} />
+        <Route path="donors" element={only('user.manage', <DonorsPage user={user} />)} />
+        <Route path="transfers" element={only('account.manage', <TransfersPage maySeeTrail={may('ledger.view')} />)} />
+        <Route path="ledger" element={only('ledger.view', <LedgerPage />)} />
+        <Route path="trail/:number" element={only('ledger.view', <TrailPage />)} />
+        <Route path="closing" element={<ClosingPage mayMatch={may('reconcile.manage')} mayClose={may('period.close')} mayDownload={may('audit.view')} />} />
+        <Route path="reports" element={only('report.view', <ReportsPage />)} />
+        <Route path="audit" element={only('audit.view', <AuditPage />)} />
+        <Route path="roles" element={only('role.manage', <RolesPage />)} />
         <Route path="committee" element={only('committee.manage', <CommitteePage />)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

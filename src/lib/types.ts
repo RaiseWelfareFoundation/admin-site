@@ -175,7 +175,10 @@ export interface UserRow {
   id: number
   full_name: string | null
   mobile: string
+  role: string
   role_name: string
+  status: 'active' | 'suspended'
+  access_until: string | null
   is_claimed: boolean
   donations: number
   total_given: Money
@@ -233,7 +236,7 @@ export interface RequisitionDetails extends Requisition {
   files: { id: number; mime_type: string }[]
 }
 
-interface Entry {
+export interface Entry {
   id: number
   file_ids: number[]
   created_by: string | null
@@ -288,4 +291,136 @@ export interface Approver {
   is_active: boolean
   added_at: string
   waiting?: number
+}
+
+export type LedgerKind = 'income' | 'expense' | 'return' | 'transfer'
+
+export interface LedgerLine {
+  entry_date: string
+  kind: LedgerKind
+  source_id: number
+  doc_no: string
+  account_name: string
+  project_title: string | null
+  description: string | null
+  amount: Money
+  balance: Money
+  is_reversal: boolean
+  void_reason: string | null
+  entered_by: string | null
+}
+export interface DateRange {
+  from: string
+  to: string
+}
+export interface LedgerPage extends Page<LedgerLine> {
+  totals: { opening: Money; in: Money; out: Money; closing: Money }
+  range: DateRange
+}
+
+export interface Transfer extends Entry {
+  transfer_no: string
+  transferred_on: string
+  from: string
+  to: string
+  amount: Money
+  reference_no: string | null
+  note: string | null
+}
+
+export interface AuditEntry {
+  id: number
+  user_name: string | null
+  action: string
+  table_name: string
+  row_id: number | null
+  old_values: Record<string, unknown> | null
+  new_values: Record<string, unknown> | null
+  ip: string | null
+  created_at: string
+}
+export interface AuditPageData extends Page<AuditEntry> {
+  checks: { name: string; ok: boolean }[]
+  people: { id: number; full_name: string | null }[]
+}
+
+export interface Trail {
+  requisition?: RequisitionDetails
+  expenses?: ExpenseDetails[]
+  income?: Income
+  transfer?: Transfer
+  files: { id: number; entity_type: string; uploaded_at: string; is_intact: boolean }[]
+  log: AuditEntry[]
+}
+
+export interface MatchedAccount {
+  id: number
+  code: string
+  name: string
+  book_balance: Money
+  statement_balance: Money | null
+  difference: Money | null
+  note: string | null
+  matched_by: string | null
+  file_id: number | null
+  is_matched: boolean
+}
+export interface ClosedMonth {
+  id: number
+  period_start: string
+  period_end: string
+  total_in: Money
+  total_out: Money
+  closing_balance: Money
+  ledger_hash: string
+  closed_by_name: string | null
+  closed_at: string
+  is_unchanged: 0 | 1
+}
+export interface Closing {
+  next_month: string | null
+  status: {
+    month: string
+    period_end: string
+    accounts: MatchedAccount[]
+    checks: Record<'has_ended' | 'is_next' | 'all_matched' | 'matched_by_other', boolean>
+    is_closed: boolean
+  } | null
+  closed: ClosedMonth[]
+}
+
+export interface Report {
+  name: string
+  title: string
+  columns: { key: string; label: string; type: 'text' | 'money' | 'count' | 'month' }[]
+  rows: Record<string, string | number | null>[]
+  range: DateRange
+  ledger_hash: string | null
+}
+
+export interface Dashboard {
+  collected: Money
+  spent: Money
+  held: { logs: number; amount: Money }
+  position: { cash_in_accounts: Money; reserved_restricted: Money; free_cash: Money; deficit_total: Money }
+  accounts: { id: number; name: string; balance: Money }[]
+  operating: { overhead_received: Money; income: Money; spent: Money; available: Money } | null
+  projects: Pick<Project, 'id' | 'title' | 'status' | 'budget' | 'income' | 'spent' | 'available'>[]
+  waiting: { payments: number; requisitions: number; unexplained: number }
+  recent: LedgerLine[]
+}
+
+export interface Roles {
+  roles: { id: number; code: string; name: string; is_locked: boolean; users_count: number; permissions: string[] }[]
+  permissions: { code: string; description: string }[]
+}
+export interface PersonalPermission {
+  user_id: number
+  full_name: string | null
+  role_name: string
+  permission: string
+  description: string
+  effect: 'allow' | 'deny'
+  granted_by: string | null
+  granted_at: string
 }

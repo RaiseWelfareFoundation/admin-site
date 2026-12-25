@@ -1,4 +1,4 @@
-import type { AccountType, ExpenseStatus, Money, ProjectCategory, ProjectStatus, RequisitionStatus, SourceType } from './types'
+import type { AccountType, ExpenseStatus, LedgerKind, Money, ProjectCategory, ProjectStatus, RequisitionStatus, SourceType } from './types'
 
 const DIGITS = '০১২৩৪৫৬৭৮৯'
 const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর']
@@ -84,3 +84,16 @@ export function day(moment: string): string {
 export function isZero(value: Money): boolean {
   return /^-?0+(\.0+)?$/.test(value)
 }
+
+/** "2026-11" or "2026-11-30": the month only. */
+export function month(value: string): string {
+  const [year, number] = value.split('-')
+  return `${MONTHS[Number(number) - 1]} ${bn(year)}`
+}
+
+/** "2026-12-25 14:30:00": day and time, as the server wrote it. */
+export function moment(value: string): string {
+  return `${day(value)}, ${bn(value.slice(11, 16))}`
+}
+
+export const KIND_LABEL: Record<LedgerKind, string> = { income: 'আয়', expense: 'ব্যয়', return: 'ফেরত', transfer: 'ট্রান্সফার' }

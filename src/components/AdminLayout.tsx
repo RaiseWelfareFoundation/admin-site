@@ -23,7 +23,7 @@ export function AdminLayout({ user }: { user: SessionUser }) {
         </div>
         <nav aria-label="অ্যাডমিন মেনু" className={`flex-col gap-1 lg:flex ${isOpen ? 'flex' : 'hidden'}`}>
           {items.map(({ to, label }) => (
-            <NavLink key={to} to={to} onClick={() => setIsOpen(false)} className={({ isActive }) => `rounded-lg px-3.5 py-2.5 text-base ${isActive ? 'bg-brand font-semibold' : 'hover:bg-white/10'}`}>{label}</NavLink>
+            <NavLink key={to} to={to} end={to === '/'} onClick={() => setIsOpen(false)} className={({ isActive }) => `rounded-lg px-3.5 py-2.5 text-base ${isActive ? 'bg-brand font-semibold' : 'hover:bg-white/10'}`}>{label}</NavLink>
           ))}
           <a href={publicSiteUrl} className="mt-4 border-t border-white/15 px-3.5 pt-4 text-sm text-gold">← ওয়েবসাইটে ফিরুন</a>
         </nav>

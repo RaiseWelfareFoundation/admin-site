@@ -67,11 +67,15 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
 }
 
 export const fileUrl = (id: number) => `${BASE}/admin/files/${id}`
+/** A file the browser saves by itself, such as a CSV or the audit package. */
+export const downloadUrl = (path: string) => `${BASE}/admin/${path}`
 export const galleryPhotoUrl = (id: number) => `${BASE}/admin/gallery/${id}/photo`
 
 export const api = {
   get: <T>(path: string, signal?: AbortSignal) => request<T>('GET', path, undefined, signal),
   post: <T>(path: string, body: unknown = {}) => request<T>('POST', path, body),
+  put: <T>(path: string, body: unknown = {}) => request<T>('PUT', path, body),
+  delete: <T>(path: string) => request<T>('DELETE', path),
   patch: <T>(path: string, body: unknown) => request<T>('PATCH', path, body),
 }
 

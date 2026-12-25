@@ -12,3 +12,8 @@ export function withoutEmptyFiles(values: FormData): FormData {
   }
   return values
 }
+
+/** Filter values for the address bar, without the empty ones. */
+export function toQuery(values: FormData): Record<string, string> {
+  return Object.fromEntries([...values].flatMap(([name, value]) => (typeof value === 'string' && value ? [[name, value]] : [])))
+}
