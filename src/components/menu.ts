@@ -12,6 +12,7 @@ const MENU: MenuItem[] = [
   { to: '/', label: 'ড্যাশবোর্ড', permissions: ['report.view'] },
   { to: '/projects', label: 'প্রকল্প ও তহবিল', permissions: ['project.view'] },
   { to: '/payments', label: 'দান যাচাই', permissions: ['payment.verify'] },
+  { to: '/online-payments', label: 'অনলাইন পেমেন্ট', permissions: ['payment.verify'] },
   { to: '/incomes', label: 'আয়', permissions: ['income.view'] },
   { to: '/pending', label: 'অমীমাংসিত কালেকশন', permissions: ['pending.manage'] },
   { to: '/requisitions', label: 'রিকোজিশন', permissions: ['requisition.view', 'requisition.create'] },

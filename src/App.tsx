@@ -12,6 +12,7 @@ import { GalleryPage } from './pages/GalleryPage'
 import { HomePage } from './pages/HomePage'
 import { IncomesPage } from './pages/IncomesPage'
 import { LoginPage } from './pages/LoginPage'
+import { OnlinePaymentsPage } from './pages/OnlinePaymentsPage'
 import { PaymentsPage } from './pages/PaymentsPage'
 import { PendingPage } from './pages/PendingPage'
 import { ProjectPage } from './pages/ProjectPage'
@@ -41,6 +42,7 @@ function SignedIn({ user }: { user: SessionUser }) {
         <Route path="projects/:id" element={only('project.view', <ProjectPage mayEdit={may('project.manage')} />)} />
         <Route path="gallery" element={only('gallery.manage', <GalleryPage />)} />
         <Route path="payments" element={only('payment.verify', <PaymentsPage />)} />
+        <Route path="online-payments" element={only('payment.verify', <OnlinePaymentsPage />)} />
         <Route path="incomes" element={only('income.view', <IncomesPage mayEnter={may('income.create')} mayVoid={may('income.void')} />)} />
         <Route path="incomes/:id/receipt" element={only('income.view', <ReceiptPage />)} />
         <Route path="pending" element={only('pending.manage', <PendingPage mayDeposit={may('income.create') && may('income.view')} />)} />

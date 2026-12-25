@@ -57,6 +57,26 @@ export interface PaymentPage extends Page<Payment> {
   waiting: { pending: number; pending_amount: Money }
 }
 
+export interface OnlinePayment {
+  id: number
+  payment_no: string
+  created_at: string
+  donor: Person & { id: number }
+  is_anonymous: boolean
+  project_title: string
+  gateway_ref: string | null
+  trx_id: string | null
+  amount: Money
+  status: 'pending' | 'success' | 'failed'
+  problem: 'unclear' | 'mismatch' | null
+  completed_at: string | null
+  income_id: number | null
+  receipt_no: string | null
+}
+export interface OnlinePaymentPage extends Page<OnlinePayment> {
+  unclear: number
+}
+
 export interface Income {
   id: number
   receipt_no: string
