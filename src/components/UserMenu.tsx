@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { version } from '../../package.json'
-import type { SessionUser } from '../lib/types'
+import type { SessionUser } from '@libraries/types'
 
 /** First letters of the first and last name. Someone without a name gets the end of their number. */
 function initials({ full_name, mobile }: SessionUser): string {

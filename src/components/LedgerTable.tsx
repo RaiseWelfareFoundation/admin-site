@@ -1,6 +1,6 @@
-import { bn, date, KIND_LABEL, money } from '../lib/format'
-import type { LedgerLine } from '../lib/types'
-import { Badge, Table, TextLink } from './ui'
+import { bn, date, KIND_LABEL, money } from '@libraries/format'
+import type { LedgerLine } from '@libraries/types'
+import { Badge, Table, TextLink } from '@components/ui'
 
 export function LedgerTable({ lines, showBalance = false, linked }: { lines: LedgerLine[]; showBalance?: boolean; linked: boolean }) {
   return (

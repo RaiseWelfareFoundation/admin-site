@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '../components/ui'
-import { api, asApiError } from '../lib/api'
-import { bn, moment, money } from '../lib/format'
-import type { Data, OnlinePayment, OnlinePaymentPage } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '@components/ui'
+import { api, asApiError } from '@libraries/api'
+import { bn, moment, money } from '@libraries/format'
+import type { Data, OnlinePayment, OnlinePaymentPage } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const FILTERS = [
   { value: '', label: 'সব' },

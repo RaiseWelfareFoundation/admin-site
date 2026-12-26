@@ -17,6 +17,14 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Vite reads these too (resolve.tsconfigPaths) */
+    "paths": {
+      "@components/*": ["./src/components/*"],
+      "@libraries/*": ["./src/lib/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@sessions/*": ["./src/session/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,

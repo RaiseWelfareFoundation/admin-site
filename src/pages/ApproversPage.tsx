@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField } from '../components/ui'
-import { api, asApiError } from '../lib/api'
-import { bn, day } from '../lib/format'
-import type { Approver, Data, Page, UserRow } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField } from '@components/ui'
+import { api, asApiError } from '@libraries/api'
+import { bn, day } from '@libraries/format'
+import type { Approver, Data, Page, UserRow } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function AddApprover({ onAdded }: { onAdded: () => void }) {
   const [people, setPeople] = useState<UserRow[] | null>(null)

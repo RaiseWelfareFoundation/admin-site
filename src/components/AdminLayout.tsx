@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
-import { asApiError } from '../lib/api'
-import { publicSiteUrl } from '../lib/foundation'
-import type { SessionUser } from '../lib/types'
-import { useSession } from '../session/context'
-import { Logo } from './Logo'
-import { SideMenu } from './SideMenu'
-import { Button, ErrorNotice } from './ui'
-import { UserMenu } from './UserMenu'
+import { asApiError } from '@libraries/api'
+import { publicSiteUrl } from '@libraries/foundation'
+import type { SessionUser } from '@libraries/types'
+import { useSession } from '@sessions/context'
+import { Logo } from '@components/Logo'
+import { SideMenu } from '@components/SideMenu'
+import { Button, ErrorNotice } from '@components/ui'
+import { UserMenu } from '@components/UserMenu'
 
 export function AdminLayout({ user }: { user: SessionUser }) {
   const { signOut } = useSession()

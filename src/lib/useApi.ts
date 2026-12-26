@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, asApiError, type ApiError } from './api'
+import { api, asApiError, type ApiError } from '@libraries/api'
 
 export type Loadable<T> = { status: 'loading' } | { status: 'error'; error: ApiError } | { status: 'ready'; data: T }
 

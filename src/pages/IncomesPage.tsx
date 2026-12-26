@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { toast } from 'react-toastify'
-import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '../components/ui'
-import { api, fileUrl } from '../lib/api'
-import { withoutEmptyFiles } from '../lib/formData'
-import { bn, date, money, SOURCE_LABEL, today } from '../lib/format'
-import type { Data, Income, IncomePage, Options, Page, PendingCollection, SourceType } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form, ReasonForm } from '@components/Form'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '@components/ui'
+import { api, fileUrl } from '@libraries/api'
+import { withoutEmptyFiles } from '@libraries/formData'
+import { bn, date, money, SOURCE_LABEL, today } from '@libraries/format'
+import type { Data, Income, IncomePage, Options, Page, PendingCollection, SourceType } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const SOURCES: SourceType[] = ['individual', 'mosque', 'event', 'other', 'opening']
 

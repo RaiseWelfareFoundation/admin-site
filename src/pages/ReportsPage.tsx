@@ -1,11 +1,11 @@
 import { useSearchParams } from 'react-router'
-import { DownloadLink } from '../components/DownloadLink'
-import { Form } from '../components/Form'
-import { Async, Button, Fields, PageTitle, Panel, SelectField, Table, Tabs, TextField } from '../components/ui'
-import { toQuery } from '../lib/formData'
-import { bn, date, money, month } from '../lib/format'
-import type { Data, Options, Report } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { DownloadLink } from '@components/DownloadLink'
+import { Form } from '@components/Form'
+import { Async, Button, Fields, PageTitle, Panel, SelectField, Table, Tabs, TextField } from '@components/ui'
+import { toQuery } from '@libraries/formData'
+import { bn, date, money, month } from '@libraries/format'
+import type { Data, Options, Report } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const REPORTS = [
   { value: 'projects', label: 'প্রকল্প' }, { value: 'monthly', label: 'মাস' }, { value: 'accounts', label: 'অ্যাকাউন্ট' }, { value: 'donors', label: 'দাতা' },

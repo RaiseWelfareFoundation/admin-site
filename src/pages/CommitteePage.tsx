@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { ImageUpload } from '../components/ImageUpload'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, TextArea, TextField } from '../components/ui'
-import { api, fileUrl } from '../lib/api'
-import { toJson } from '../lib/formData'
-import type { CommitteeMember, Data } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { ImageUpload } from '@components/ImageUpload'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, TextArea, TextField } from '@components/ui'
+import { api, fileUrl } from '@libraries/api'
+import { toJson } from '@libraries/formData'
+import type { CommitteeMember, Data } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function MemberForm({ member, onSubmit, onCancel }: { member?: CommitteeMember; onSubmit: (values: Record<string, unknown>) => Promise<void>; onCancel: () => void }) {
   return (

@@ -1,6 +1,6 @@
-import { api } from '../lib/api'
-import { Form } from './Form'
-import { TextField } from './ui'
+import { api } from '@libraries/api'
+import { Form } from '@components/Form'
+import { TextField } from '@components/ui'
 
 export function ImageUpload({ path, label, onSaved }: { path: string; label: string; onSaved: () => void }) {
   return (

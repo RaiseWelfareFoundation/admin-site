@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { LedgerTable } from '../components/LedgerTable'
-import { menuFor } from '../components/menu'
-import { Stats } from '../components/Stats'
-import { Async, Badge, PageTitle, Panel, Table, TextLink } from '../components/ui'
-import { bn, money, STATUS_LABEL } from '../lib/format'
-import type { Dashboard, Data, SessionUser } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { LedgerTable } from '@components/LedgerTable'
+import { menuFor } from '@components/menu'
+import { Stats } from '@components/Stats'
+import { Async, Badge, PageTitle, Panel, Table, TextLink } from '@components/ui'
+import { bn, money, STATUS_LABEL } from '@libraries/format'
+import type { Dashboard, Data, SessionUser } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function Lines({ lines }: { lines: [string, string][] }) {
   return (

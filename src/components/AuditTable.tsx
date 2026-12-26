@@ -1,7 +1,7 @@
-import { ACTION_LABEL, describe, TABLE_LABEL } from '../lib/audit'
-import { bn, moment } from '../lib/format'
-import type { AuditEntry } from '../lib/types'
-import { Table } from './ui'
+import { ACTION_LABEL, describe, TABLE_LABEL } from '@libraries/audit'
+import { bn, moment } from '@libraries/format'
+import type { AuditEntry } from '@libraries/types'
+import { Table } from '@components/ui'
 
 export function AuditTable({ entries }: { entries: AuditEntry[] }) {
   return (

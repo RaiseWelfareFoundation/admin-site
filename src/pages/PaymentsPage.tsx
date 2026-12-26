@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { bn, date, money, today } from '../lib/format'
-import type { Data, Payment, PaymentPage } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form, ReasonForm } from '@components/Form'
+import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { bn, date, money, today } from '@libraries/format'
+import type { Data, Payment, PaymentPage } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const FILTERS = [
   { value: 'pending', label: 'অপেক্ষমাণ' },

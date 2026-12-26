@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField } from '../components/ui'
-import { api, ApiError, asApiError } from '../lib/api'
-import { bn, day } from '../lib/format'
-import type { Data, Page, PersonalPermission, Roles, UserRow } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField } from '@components/ui'
+import { api, ApiError, asApiError } from '@libraries/api'
+import { bn, day } from '@libraries/format'
+import type { Data, Page, PersonalPermission, Roles, UserRow } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function RoleTable({ data: { roles, permissions }, onChanged }: { data: Roles; onChanged: () => void }) {
   const [busy, setBusy] = useState<string | null>(null)

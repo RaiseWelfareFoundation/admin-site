@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'react-toastify'
-import { RequisitionForm } from '../components/RequisitionForm'
-import { Stats } from '../components/Stats'
-import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { bn, money, REQUISITION_STATUS } from '../lib/format'
-import type { Data, Requisition, RequisitionPage, SessionUser } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { RequisitionForm } from '@components/RequisitionForm'
+import { Stats } from '@components/Stats'
+import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { bn, money, REQUISITION_STATUS } from '@libraries/format'
+import type { Data, Requisition, RequisitionPage, SessionUser } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const FILTERS = [
   { value: '', label: 'সব' }, { value: 'my_vote=1', label: 'আমার ভোট বাকি' }, { value: 'status=draft', label: 'খসড়া' }, { value: 'status=submitted', label: 'অপেক্ষায়' },

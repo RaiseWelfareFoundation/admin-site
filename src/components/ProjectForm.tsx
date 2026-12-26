@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { CATEGORY_LABEL, STATUS_LABEL } from '../lib/format'
-import { toJson } from '../lib/formData'
-import type { ProjectCategory, ProjectDetails, ProjectStatus } from '../lib/types'
-import { Form } from './Form'
-import { Checkbox, Fields, SelectField, TextArea, TextField } from './ui'
+import { CATEGORY_LABEL, STATUS_LABEL } from '@libraries/format'
+import { toJson } from '@libraries/formData'
+import type { ProjectCategory, ProjectDetails, ProjectStatus } from '@libraries/types'
+import { Form } from '@components/Form'
+import { Checkbox, Fields, SelectField, TextArea, TextField } from '@components/ui'
 
 const CATEGORIES: ProjectCategory[] = ['education', 'service', 'relief', 'dawah', 'general']
 const PROJECT_STATUSES: ProjectStatus[] = ['upcoming', 'ongoing', 'completed', 'cancelled']

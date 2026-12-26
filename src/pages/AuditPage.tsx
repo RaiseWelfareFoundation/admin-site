@@ -1,11 +1,11 @@
 import { useSearchParams } from 'react-router'
-import { AuditTable } from '../components/AuditTable'
-import { Form } from '../components/Form'
-import { Async, Badge, Fields, PageTitle, Pagination, Panel, SelectField, TextField } from '../components/ui'
-import { CHECK_LABEL } from '../lib/audit'
-import { toQuery } from '../lib/formData'
-import type { AuditPageData } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { AuditTable } from '@components/AuditTable'
+import { Form } from '@components/Form'
+import { Async, Badge, Fields, PageTitle, Pagination, Panel, SelectField, TextField } from '@components/ui'
+import { CHECK_LABEL } from '@libraries/audit'
+import { toQuery } from '@libraries/formData'
+import type { AuditPageData } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const GROUPS = [['income', 'আয় ও দান'], ['spending', 'রিকোজিশন ও ব্যয়'], ['books', 'অ্যাকাউন্ট, মিল ও মাস বন্ধ'], ['access', 'ব্যবহারকারী ও পারমিশন'], ['files', 'ফাইল']]
 

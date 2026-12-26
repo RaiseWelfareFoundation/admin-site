@@ -1,9 +1,9 @@
 import { useParams } from 'react-router'
-import { Logo } from '../components/Logo'
-import { Async, Button, ErrorNotice, PageTitle, TextLink } from '../components/ui'
-import { date, METHOD_LABEL, money } from '../lib/format'
-import type { Data, Receipt } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Logo } from '@components/Logo'
+import { Async, Button, ErrorNotice, PageTitle, TextLink } from '@components/ui'
+import { date, METHOD_LABEL, money } from '@libraries/format'
+import type { Data, Receipt } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function Paper({ receipt }: { receipt: Receipt }) {
   const facts = [

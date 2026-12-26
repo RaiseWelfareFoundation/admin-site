@@ -83,6 +83,7 @@
   label, icon, color, or size.
 - Avoid excessive props and premature abstraction.
 - Test shared components and their supported variants.
+- Use alias. Example: @components, @libraries, @pages, @sessions
 
 ## 5. Completion Checks
 

@@ -1,7 +1,7 @@
-import type { Data, Options, Requisition } from '../lib/types'
-import { useApi } from '../lib/useApi'
-import { Form } from './Form'
-import { Async, Fields, SelectField, TextArea, TextField } from './ui'
+import type { Data, Options, Requisition } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
+import { Form } from '@components/Form'
+import { Async, Fields, SelectField, TextArea, TextField } from '@components/ui'
 
 export function RequisitionForm({ requisition, onSave, onCancel }: { requisition?: Requisition; onSave: (values: Record<string, unknown>) => Promise<void>; onCancel?: () => void }) {
   const { state } = useApi<Data<Options>>('/admin/options')

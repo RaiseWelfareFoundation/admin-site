@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
-import { ProjectForm } from '../components/ProjectForm'
-import { Async, Badge, Button, PageTitle, Panel, Table, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { money, STATUS_LABEL } from '../lib/format'
-import type { Data, Project } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { ProjectForm } from '@components/ProjectForm'
+import { Async, Badge, Button, PageTitle, Panel, Table, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { money, STATUS_LABEL } from '@libraries/format'
+import type { Data, Project } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 export function ProjectsPage({ mayEdit }: { mayEdit: boolean }) {
   const navigate = useNavigate()

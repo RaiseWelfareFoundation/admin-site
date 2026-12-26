@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { date, money, SOURCE_LABEL, today } from '../lib/format'
-import type { Data, Options, Page, PendingCollection, SourceType } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form, ReasonForm } from '@components/Form'
+import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { date, money, SOURCE_LABEL, today } from '@libraries/format'
+import type { Data, Options, Page, PendingCollection, SourceType } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const STATUS = {
   open: { label: 'বাকি', tone: 'bad' }, partial: { label: 'আংশিক', tone: 'wait' }, settled: { label: 'জমা সম্পন্ন', tone: 'good' }, voided: { label: 'বাতিল', tone: 'plain' },

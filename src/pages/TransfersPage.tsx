@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { FileLinks } from '../components/FileLinks'
-import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { withoutEmptyFiles } from '../lib/formData'
-import { bn, date, day, money, today } from '../lib/format'
-import type { Data, Options, Page, Transfer } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { FileLinks } from '@components/FileLinks'
+import { Form, ReasonForm } from '@components/Form'
+import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { withoutEmptyFiles } from '@libraries/formData'
+import { bn, date, day, money, today } from '@libraries/format'
+import type { Data, Options, Page, Transfer } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function TransferForm({ onSaved }: { onSaved: () => void }) {
   const { state } = useApi<Data<Options>>('/admin/options')

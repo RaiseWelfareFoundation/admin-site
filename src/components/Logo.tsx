@@ -1,4 +1,4 @@
-import { foundation } from '../lib/foundation'
+import { foundation } from '@libraries/foundation'
 
 export function Logo({ subtitle }: { subtitle?: string }) {
   return (

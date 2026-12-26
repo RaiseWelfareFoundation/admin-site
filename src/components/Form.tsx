@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { asApiError } from '../lib/api'
-import { Button, ErrorNotice, TextField } from './ui'
+import { asApiError } from '@libraries/api'
+import { Button, ErrorNotice, TextField } from '@components/ui'
 
 interface FormProps {
   submitLabel: string

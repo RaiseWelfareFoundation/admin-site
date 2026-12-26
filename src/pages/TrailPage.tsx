@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
-import { AuditTable } from '../components/AuditTable'
-import { FileLinks } from '../components/FileLinks'
-import { Async, Badge, PageTitle, Panel, Table } from '../components/ui'
-import { fileUrl } from '../lib/api'
-import { bn, date, EXPENSE_STATUS, isZero, moment, money, REQUISITION_STATUS, SOURCE_LABEL } from '../lib/format'
-import type { Data, Entry, ExpenseDetails, Income, RequisitionDetails, Trail, Transfer } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { AuditTable } from '@components/AuditTable'
+import { FileLinks } from '@components/FileLinks'
+import { Async, Badge, PageTitle, Panel, Table } from '@components/ui'
+import { fileUrl } from '@libraries/api'
+import { bn, date, EXPENSE_STATUS, isZero, moment, money, REQUISITION_STATUS, SOURCE_LABEL } from '@libraries/format'
+import type { Data, Entry, ExpenseDetails, Income, RequisitionDetails, Trail, Transfer } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function Facts({ facts }: { facts: [string, ReactNode][] }) {
   return (

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { api, asApiError, SESSION_ENDED } from '../lib/api'
-import type { Data, SessionUser } from '../lib/types'
-import { SessionContext } from './context'
+import { api, asApiError, SESSION_ENDED } from '@libraries/api'
+import type { Data, SessionUser } from '@libraries/types'
+import { SessionContext } from '@sessions/context'
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>()

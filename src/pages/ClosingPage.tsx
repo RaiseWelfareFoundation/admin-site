@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { DownloadLink } from '../components/DownloadLink'
-import { FileLinks } from '../components/FileLinks'
-import { Form } from '../components/Form'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Table, TextField, TextLink } from '../components/ui'
-import { api } from '../lib/api'
-import { withoutEmptyFiles } from '../lib/formData'
-import { date, day, isZero, money, month } from '../lib/format'
-import type { ClosedMonth, Closing, Data, MatchedAccount } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { DownloadLink } from '@components/DownloadLink'
+import { FileLinks } from '@components/FileLinks'
+import { Form } from '@components/Form'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Table, TextField, TextLink } from '@components/ui'
+import { api } from '@libraries/api'
+import { withoutEmptyFiles } from '@libraries/formData'
+import { date, day, isZero, money, month } from '@libraries/format'
+import type { ClosedMonth, Closing, Data, MatchedAccount } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 type Status = NonNullable<Closing['status']>
 

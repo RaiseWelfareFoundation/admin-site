@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router'
-import { Form } from '../components/Form'
-import { Logo } from '../components/Logo'
-import { Card, TextField } from '../components/ui'
-import { api } from '../lib/api'
-import { publicSiteUrl } from '../lib/foundation'
-import type { Data, SessionUser } from '../lib/types'
-import { useSession } from '../session/context'
+import { Form } from '@components/Form'
+import { Logo } from '@components/Logo'
+import { Card, TextField } from '@components/ui'
+import { api } from '@libraries/api'
+import { publicSiteUrl } from '@libraries/foundation'
+import type { Data, SessionUser } from '@libraries/types'
+import { useSession } from '@sessions/context'
 
 function StepTitle({ step, children }: { step: string; children: string }) {
   return (

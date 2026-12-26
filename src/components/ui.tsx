@@ -1,6 +1,6 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
-import type { Loadable } from '../lib/useApi'
+import type { Loadable } from '@libraries/useApi'
 
 const BUTTON = 'rounded-full text-center font-semibold transition-colors disabled:opacity-50'
 const VARIANTS = {

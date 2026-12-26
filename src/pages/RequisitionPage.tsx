@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { toast } from 'react-toastify'
-import { Form, ReasonForm } from '../components/Form'
-import { RequisitionForm } from '../components/RequisitionForm'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField, TextLink } from '../components/ui'
-import { api, asApiError, fileUrl } from '../lib/api'
-import { bn, date, day, EXPENSE_STATUS, money, REQUISITION_STATUS } from '../lib/format'
-import type { Data, ExpensePage, RequisitionDetails, SessionUser } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form, ReasonForm } from '@components/Form'
+import { RequisitionForm } from '@components/RequisitionForm'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField, TextLink } from '@components/ui'
+import { api, asApiError, fileUrl } from '@libraries/api'
+import { bn, date, day, EXPENSE_STATUS, money, REQUISITION_STATUS } from '@libraries/format'
+import type { Data, ExpensePage, RequisitionDetails, SessionUser } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const DECISION = { pending: { label: 'অপেক্ষায়', tone: 'wait' }, approved: { label: 'অনুমোদন দিয়েছেন', tone: 'good' }, rejected: { label: 'প্রত্যাখ্যান করেছেন', tone: 'bad' } } as const
 

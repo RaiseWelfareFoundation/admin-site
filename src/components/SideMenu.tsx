@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import type { SessionUser } from '../lib/types'
-import { menuGroupsFor, type MenuGroup } from './menu'
+import type { SessionUser } from '@libraries/types'
+import { menuGroupsFor, type MenuGroup } from '@components/menu'
 
 const ROW = 'rounded-lg px-3.5 py-2.5 text-base'
 

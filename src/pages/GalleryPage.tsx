@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { Async, Badge, Button, Checkbox, PageTitle, Pagination, Panel, SelectField, TextField } from '../components/ui'
-import { api, asApiError, galleryPhotoUrl } from '../lib/api'
-import { toJson } from '../lib/formData'
-import type { Data, GalleryItem, Options, Page } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { Async, Badge, Button, Checkbox, PageTitle, Pagination, Panel, SelectField, TextField } from '@components/ui'
+import { api, asApiError, galleryPhotoUrl } from '@libraries/api'
+import { toJson } from '@libraries/formData'
+import type { Data, GalleryItem, Options, Page } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function CommonFields({ item, projects }: { item?: GalleryItem; projects: Options['projects'] }) {
   return (

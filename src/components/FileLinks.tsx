@@ -1,5 +1,5 @@
-import { fileUrl } from '../lib/api'
-import { bn } from '../lib/format'
+import { fileUrl } from '@libraries/api'
+import { bn } from '@libraries/format'
 
 export function FileLinks({ ids, label }: { ids: number[]; label: string }) {
   return (

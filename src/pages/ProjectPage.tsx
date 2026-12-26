@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { ImageUpload } from '../components/ImageUpload'
-import { ProjectForm } from '../components/ProjectForm'
-import { Async, Button, PageTitle, Panel, TextArea, TextField, TextLink } from '../components/ui'
-import { api, fileUrl } from '../lib/api'
-import { date, today } from '../lib/format'
-import type { Data, ProjectDetails, ProjectNews } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { ImageUpload } from '@components/ImageUpload'
+import { ProjectForm } from '@components/ProjectForm'
+import { Async, Button, PageTitle, Panel, TextArea, TextField, TextLink } from '@components/ui'
+import { api, fileUrl } from '@libraries/api'
+import { date, today } from '@libraries/format'
+import type { Data, ProjectDetails, ProjectNews } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 function NewsForm({ news, onSubmit, onCancel }: { news?: ProjectNews; onSubmit: (values: FormData) => Promise<void>; onCancel?: () => void }) {
   return (

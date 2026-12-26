@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { SessionUser } from '../lib/types'
+import type { SessionUser } from '@libraries/types'
 
 export interface Session {
   /** undefined while we are still asking the API */

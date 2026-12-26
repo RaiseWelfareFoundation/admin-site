@@ -1,4 +1,4 @@
-import type { AuditEntry } from './types'
+import type { AuditEntry } from '@libraries/types'
 
 export const ACTION_LABEL: Record<string, string> = {
   create: 'তৈরি করেছেন', update: 'বদলেছেন', void: 'বাতিল করেছেন', delete: 'সরিয়েছেন', approved: 'অনুমোদন দিয়েছেন', rejected: 'প্রত্যাখ্যান করেছেন',

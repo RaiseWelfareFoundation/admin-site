@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '../components/Form'
-import { ImageUpload } from '../components/ImageUpload'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, SelectField, TextField } from '../components/ui'
-import { api, fileUrl } from '../lib/api'
-import { METHOD_LABEL, money } from '../lib/format'
-import { toJson } from '../lib/formData'
-import type { Account, AccountType, Data } from '../lib/types'
-import { useApi } from '../lib/useApi'
+import { Form } from '@components/Form'
+import { ImageUpload } from '@components/ImageUpload'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, SelectField, TextField } from '@components/ui'
+import { api, fileUrl } from '@libraries/api'
+import { METHOD_LABEL, money } from '@libraries/format'
+import { toJson } from '@libraries/formData'
+import type { Account, AccountType, Data } from '@libraries/types'
+import { useApi } from '@libraries/useApi'
 
 const TYPES: AccountType[] = ['bank', 'bkash', 'nagad', 'cash', 'gateway', 'other']
 
