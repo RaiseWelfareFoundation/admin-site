@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { RequisitionForm } from '../components/RequisitionForm'
 import { Stats } from '../components/Stats'
 import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextLink } from '../components/ui'
@@ -23,6 +24,7 @@ export function RequisitionsPage({ user }: { user: SessionUser }) {
   async function create(values: Record<string, unknown>) {
     const { data } = await api.post<Data<Requisition>>('/admin/requisitions', values)
     await navigate(`/requisitions/${data.id}`)
+    toast.success('রিকোজিশনের খসড়া সংরক্ষণ হয়েছে।')
   }
 
   return (

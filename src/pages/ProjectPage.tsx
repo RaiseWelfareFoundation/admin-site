@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
 import { ImageUpload } from '../components/ImageUpload'
 import { ProjectForm } from '../components/ProjectForm'
-import { Async, Button, PageTitle, Panel, Success, TextArea, TextField, TextLink } from '../components/ui'
+import { Async, Button, PageTitle, Panel, TextArea, TextField, TextLink } from '../components/ui'
 import { api, fileUrl } from '../lib/api'
 import { date, today } from '../lib/format'
 import type { Data, ProjectDetails, ProjectNews } from '../lib/types'
@@ -43,16 +44,14 @@ function News({ project, mayEdit, onSaved }: { project: ProjectDetails; mayEdit:
 
 export function ProjectPage({ mayEdit }: { mayEdit: boolean }) {
   const { id = '' } = useParams()
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Data<ProjectDetails>>(`/admin/projects/${encodeURIComponent(id)}`)
-  const saved = () => { setMessage('সংরক্ষণ হয়েছে।'); reload() }
+  const saved = () => { toast.success('সংরক্ষণ হয়েছে।'); reload() }
 
   return (
     <Async state={state}>
       {({ data: project }) => (
         <>
-          <PageTitle title={project.title} text={project.code}><TextLink to="/projects">← সব প্রকল্প</TextLink></PageTitle>
-          {message && <Success>{message}</Success>}
+          <PageTitle title={project.title} text={project.kind === 'fund' ? 'তহবিল' : 'প্রকল্প'}><TextLink to="/projects">← সব প্রকল্প</TextLink></PageTitle>
           {mayEdit && <Panel title="তথ্য"><ProjectForm project={project} onSave={async (values) => { await api.patch(`/admin/projects/${project.id}`, values); saved() }} /></Panel>}
           <div className="grid items-start gap-6 xl:grid-cols-2">
             <Panel title="কভার ছবি">

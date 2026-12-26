@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, SelectField, Success, Table, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '../components/ui'
 import { api, fileUrl } from '../lib/api'
 import { withoutEmptyFiles } from '../lib/formData'
 import { bn, date, money, SOURCE_LABEL, today } from '../lib/format'
@@ -24,11 +25,11 @@ function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: 
       <Fields>
         <SelectField label="প্রকল্প বা তহবিল" name="project_id" required defaultValue={log?.project_id ?? ''}>
           <option value="" disabled>বেছে নিন</option>
-          {options.projects.map(({ id, code, title }) => <option key={id} value={id}>{title} ({code})</option>)}
+          {options.projects.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
         </SelectField>
         <SelectField label="কোন অ্যাকাউন্টে এসেছে" name="account_id" required defaultValue="">
           <option value="" disabled>বেছে নিন</option>
-          {options.accounts.map(({ id, code, name }) => <option key={id} value={id}>{name} ({code})</option>)}
+          {options.accounts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </SelectField>
         <TextField label="টাকা পাওয়ার তারিখ" name="received_on" type="date" max={today()} defaultValue={today()} />
         <TextField label="টাকার পরিমাণ (৳)" name="amount" inputMode="decimal" placeholder="যেমন ৫০০০" defaultValue={log?.remaining ?? ''} />
@@ -114,7 +115,6 @@ function Row({ income, onVoid }: { income: Income; onVoid: (() => void) | null }
 export function IncomesPage({ mayEnter, mayVoid }: { mayEnter: boolean; mayVoid: boolean }) {
   const [params, setParams] = useSearchParams()
   const [voiding, setVoiding] = useState<Income | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
   const query = new URLSearchParams()
   for (const name of ['search', 'from', 'to', 'donor_id', 'page']) {
     const value = params.get(name)
@@ -131,8 +131,7 @@ export function IncomesPage({ mayEnter, mayVoid }: { mayEnter: boolean; mayVoid:
   return (
     <>
       <PageTitle title="আয়" text="প্রতিটি টাকা প্রাপ্তির জন্য একটি এন্ট্রি ও একটি রসিদ" />
-      {message && <Success>{message}</Success>}
-      {mayEnter && <Panel title="নতুন আয় এন্ট্রি"><NewIncome onSaved={(income) => { setMessage(`রসিদ ${income.receipt_no} তৈরি হয়েছে।`); reload() }} /></Panel>}
+      {mayEnter && <Panel title="নতুন আয় এন্ট্রি"><NewIncome onSaved={(income) => { toast.success(`রসিদ ${income.receipt_no} তৈরি হয়েছে।`); reload() }} /></Panel>}
       {voiding && (
         <Panel title={`আয় বাতিল: ${voiding.receipt_no} · ${money(voiding.amount)}`}>
           <p>বাতিল করলে আজকের তারিখে উল্টো এন্ট্রি বসে, আগের সারি কাটা দাগসহ থেকে যায় এবং রসিদ যাচাই করলে “বাতিল” দেখায়। বাতিল ফেরানো যায় না।</p>
@@ -142,7 +141,7 @@ export function IncomesPage({ mayEnter, mayVoid }: { mayEnter: boolean; mayVoid:
             onCancel={() => setVoiding(null)}
             onSubmit={async (reason) => {
               await api.post(`/admin/incomes/${voiding.id}/void`, { reason })
-              setMessage(`রসিদ ${voiding.receipt_no} বাতিল হয়েছে।`)
+              toast.success(`রসিদ ${voiding.receipt_no} বাতিল হয়েছে।`)
               setVoiding(null)
               reload()
             }}
@@ -162,7 +161,7 @@ export function IncomesPage({ mayEnter, mayVoid }: { mayEnter: boolean; mayVoid:
             <>
               <p className="text-muted">{bn(meta.total)}টি এন্ট্রি, বাতিল বাদে মোট {money(total_amount)}</p>
               <Table head={['তারিখ', 'প্রকল্প', 'দাতা', 'অ্যাকাউন্ট', 'রসিদ', 'পরিমাণ', 'অবস্থা']} empty={data.length === 0}>
-                {data.map((income) => <Row key={income.id} income={income} onVoid={mayVoid ? () => { setMessage(null); setVoiding(income); window.scrollTo({ top: 0 }) } : null} />)}
+                {data.map((income) => <Row key={income.id} income={income} onVoid={mayVoid ? () => { setVoiding(income); window.scrollTo({ top: 0 }) } : null} />)}
               </Table>
               <Pagination page={meta.current_page} lastPage={meta.last_page} onChange={(page) => { const next = new URLSearchParams(params); next.set('page', String(page)); setParams(next) }} />
             </>

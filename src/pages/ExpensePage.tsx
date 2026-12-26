@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { useParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { FileLinks } from '../components/FileLinks'
 import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Success, Table, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField, TextLink } from '../components/ui'
 import { api, asApiError } from '../lib/api'
 import { withoutEmptyFiles } from '../lib/formData'
 import { date, EXPENSE_STATUS, isZero, money, today } from '../lib/format'
@@ -43,7 +44,7 @@ function ReturnForm({ expense, options, onSaved }: FormsProps) {
         <TextField label={`ফেরতের অঙ্ক (সর্বোচ্চ ${money(expense.unexplained)})`} name="amount" inputMode="decimal" />
         <SelectField label="কোন অ্যাকাউন্টে জমা হলো" name="account_id" required defaultValue="">
           <option value="" disabled>বেছে নিন</option>
-          {options.accounts.map(({ id, code, name }) => <option key={id} value={id}>{name} ({code})</option>)}
+          {options.accounts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </SelectField>
         <TextField label="জমার তারিখ" name="returned_on" type="date" max={today()} defaultValue={today()} />
         <TextField label="নোট" name="note" maxLength={300} required={false} />
@@ -177,12 +178,10 @@ function Details({ expense, mayExplain, mayVoid, mayAddCategory, onDone }: { exp
 
 export function ExpensePage({ mayExplain, mayVoid, mayAddCategory }: { mayExplain: boolean; mayVoid: boolean; mayAddCategory: boolean }) {
   const { id = '' } = useParams()
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Data<ExpenseDetails>>(`/admin/expenses/${encodeURIComponent(id)}`)
   return (
     <>
-      {message && <Success>{message}</Success>}
-      <Async state={state}>{({ data }) => <Details expense={data} mayExplain={mayExplain} mayVoid={mayVoid} mayAddCategory={mayAddCategory} onDone={(text) => { setMessage(text); reload() }} />}</Async>
+      <Async state={state}>{({ data }) => <Details expense={data} mayExplain={mayExplain} mayVoid={mayVoid} mayAddCategory={mayAddCategory} onDone={(text) => { toast.success(text); reload() }} />}</Async>
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { toast } from 'react-toastify'
 import { ProjectForm } from '../components/ProjectForm'
 import { Async, Badge, Button, PageTitle, Panel, Table, TextLink } from '../components/ui'
 import { api } from '../lib/api'
@@ -15,6 +16,7 @@ export function ProjectsPage({ mayEdit }: { mayEdit: boolean }) {
   async function create(values: Record<string, unknown>) {
     const { data } = await api.post<Data<Project>>('/admin/projects', values)
     await navigate(`/projects/${data.id}`)
+    toast.success(`${data.title}: ${data.kind === 'fund' ? 'তহবিল' : 'প্রকল্প'} তৈরি হয়েছে।`)
   }
 
   return (
@@ -26,10 +28,9 @@ export function ProjectsPage({ mayEdit }: { mayEdit: boolean }) {
       <Panel>
         <Async state={state}>
           {({ data }) => (
-            <Table head={['কোড', 'নাম', 'অবস্থা', 'বাজেট', 'আয়', 'পরিচালনা ১৫%', 'ব্যয়', 'ব্যয়যোগ্য', 'ওয়েবসাইট']} empty={data.length === 0}>
+            <Table head={['নাম', 'অবস্থা', 'বাজেট', 'আয়', 'পরিচালনা ১৫%', 'ব্যয়', 'ব্যয়যোগ্য', 'ওয়েবসাইট']} empty={data.length === 0}>
               {data.map((project) => (
                 <tr key={project.id}>
-                  <td className="whitespace-nowrap">{project.code}</td>
                   <td><TextLink to={`/projects/${project.id}`}>{project.title}</TextLink><div className="flex flex-wrap gap-1">{project.kind === 'fund' && <Badge tone="plain">তহবিল</Badge>}{project.is_restricted && <Badge tone="wait">সীমাবদ্ধ</Badge>}</div></td>
                   <td>{STATUS_LABEL[project.status]}</td>
                   <td>{project.kind === 'fund' ? '—' : money(project.budget)}</td>

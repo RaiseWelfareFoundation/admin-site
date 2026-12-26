@@ -27,7 +27,7 @@ export function LedgerPage() {
               <Fields>
                 <TextField label="শুরু" name="from" type="date" required={false} defaultValue={field('from')} />
                 <TextField label="শেষ" name="to" type="date" required={false} defaultValue={field('to')} />
-                <SelectField label="অ্যাকাউন্ট" name="account_id" defaultValue={field('account_id')}><option value="">সব</option>{data.accounts.map(({ id, name, code }) => <option key={id} value={id}>{name} ({code})</option>)}</SelectField>
+                <SelectField label="অ্যাকাউন্ট" name="account_id" defaultValue={field('account_id')}><option value="">সব</option>{data.accounts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}</SelectField>
                 <SelectField label="প্রকল্প" name="project_id" defaultValue={field('project_id')}><option value="">সব</option>{data.projects.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}</SelectField>
                 <SelectField label="ধরন" name="kind" defaultValue={field('kind')}><option value="">সব</option>{Object.entries(KIND_LABEL).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}</SelectField>
               </Fields>

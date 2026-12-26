@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
 import { Stats } from '../components/Stats'
 import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '../components/ui'
@@ -21,6 +22,7 @@ function ReleaseForm({ requisitions, options, chosen }: { requisitions: Requisit
   async function release(values: FormData) {
     const { data } = await api.post<Data<Expense>>('/admin/expenses', withoutEmptyFiles(values))
     await navigate(`/expenses/${data.id}`)
+    toast.success(`ভাউচার ${data.voucher_no}: টাকা রিলিজ হয়েছে।`)
   }
 
   if (requisitions.length === 0) return <p className="text-muted">টাকা ছাড়ার মতো কোনো অনুমোদিত রিকোজিশন নেই। নিজের করা রিকোজিশনে নিজে টাকা ছাড়া যায় না।</p>
@@ -33,7 +35,7 @@ function ReleaseForm({ requisitions, options, chosen }: { requisitions: Requisit
         </SelectField>
         <SelectField label="কোন অ্যাকাউন্ট থেকে" name="account_id" required defaultValue="">
           <option value="" disabled>বেছে নিন</option>
-          {options.accounts.map((account) => <option key={account.id} value={account.id}>{account.name} ({account.code})</option>)}
+          {options.accounts.map((account) => <option key={account.id} value={account.id}>{account.name}</option>)}
         </SelectField>
         <TextField label="রিলিজের তারিখ" name="spent_on" type="date" max={today()} defaultValue={today()} />
         <TextField label={requisition ? `টাকার পরিমাণ (সর্বোচ্চ ${money(requisition.remaining)})` : 'টাকার পরিমাণ (৳)'} name="amount" inputMode="decimal" />

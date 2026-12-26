@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Success, Table, Tabs, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '../components/ui'
 import { api } from '../lib/api'
 import { toQuery } from '../lib/formData'
 import { bn, date, money, today } from '../lib/format'
@@ -68,15 +69,13 @@ export function DonorsPage({ user: actor }: { user: SessionUser }) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [isAdding, setIsAdding] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Page<UserRow>>(`/admin/users?page=${page}&search=${encodeURIComponent(search)}&${filter}`)
-  const saved = () => { setMessage('সংরক্ষণ হয়েছে।'); setIsAdding(false); reload() }
+  const saved = () => { toast.success('সংরক্ষণ হয়েছে।'); setIsAdding(false); reload() }
   return (
     <>
       <PageTitle title="সদস্য ও দাতা" text="নতুন নম্বর থেকে দান এলে দাতা নিজে থেকেই তৈরি হয়; মালিক পরে SMS কোড দিয়ে অ্যাকাউন্ট চালু করেন">
         <Button onClick={() => setIsAdding(!isAdding)}>+ নতুন ব্যবহারকারী</Button>
       </PageTitle>
-      {message && <Success>{message}</Success>}
       {isAdding && (
         <Panel title="নতুন ব্যবহারকারী">
           <Form submitLabel="যোগ করুন" onCancel={() => setIsAdding(false)} onSubmit={async (values) => { await api.post('/admin/users', toQuery(values)); saved() }}>

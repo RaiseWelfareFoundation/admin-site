@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, PageTitle, Pagination, Panel, Success, Table, Tabs, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '../components/ui'
 import { api } from '../lib/api'
 import { bn, date, money, today } from '../lib/format'
 import type { Data, Payment, PaymentPage } from '../lib/types'
@@ -40,18 +41,15 @@ export function PaymentsPage() {
   const [filter, setFilter] = useState<Filter>('pending')
   const [page, setPage] = useState(1)
   const [open, setOpen] = useState<{ payment: Payment; action: 'approve' | 'reject' } | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<PaymentPage>(`/admin/payments?status=${filter}&page=${page}`)
 
   function choose(payment: Payment, action: 'approve' | 'reject') {
-    setMessage(null)
     setOpen({ payment, action })
   }
 
   return (
     <>
       <PageTitle title="দান যাচাই" text="ওয়েবসাইটের ফর্ম থেকে আসা দান ব্যাংক বা বিকাশ স্টেটমেন্টের সঙ্গে মিলিয়ে অনুমোদন করুন" />
-      {message && <Success>{message}</Success>}
       {open && (
         <Decision
           key={`${open.payment.id}-${open.action}`}
@@ -59,7 +57,7 @@ export function PaymentsPage() {
           onCancel={() => setOpen(null)}
           onDone={(text) => {
             setOpen(null)
-            setMessage(text)
+            toast.success(text)
             reload()
           }}
         />

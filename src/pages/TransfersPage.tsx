@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { FileLinks } from '../components/FileLinks'
 import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Success, Table, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, TextField, TextLink } from '../components/ui'
 import { api } from '../lib/api'
 import { withoutEmptyFiles } from '../lib/formData'
 import { bn, date, day, money, today } from '../lib/format'
@@ -14,7 +15,7 @@ function TransferForm({ onSaved }: { onSaved: () => void }) {
     <Panel title="নতুন ট্রান্সফার">
       <Async state={state}>
         {({ data }) => {
-          const choices = data.accounts.map((account) => <option key={account.id} value={account.id}>{account.name} ({account.code})</option>)
+          const choices = data.accounts.map((account) => <option key={account.id} value={account.id}>{account.name}</option>)
           return (
             <Form submitLabel="ট্রান্সফার লিখুন" resets onSubmit={async (values) => { await api.post('/admin/transfers', withoutEmptyFiles(values)); onSaved() }}>
               <Fields>
@@ -62,13 +63,11 @@ function Row({ transfer, maySeeTrail, onVoided }: { transfer: Transfer; maySeeTr
 
 export function TransfersPage({ maySeeTrail }: { maySeeTrail: boolean }) {
   const [page, setPage] = useState(1)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Page<Transfer>>(`/admin/transfers?page=${page}`)
-  const saved = (text: string) => { setMessage(text); reload() }
+  const saved = (text: string) => { toast.success(text); reload() }
   return (
     <>
       <PageTitle title="ট্রান্সফার" text="নিজেদের এক অ্যাকাউন্ট থেকে অন্য অ্যাকাউন্টে টাকা নেওয়া। এটি আয়ও নয়, ব্যয়ও নয়" />
-      {message && <Success>{message}</Success>}
       <TransferForm onSaved={() => saved('ট্রান্সফার লেখা হয়েছে।')} />
       <Panel title="সব ট্রান্সফার">
         <Async state={state}>

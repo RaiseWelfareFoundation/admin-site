@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
 import { ImageUpload } from '../components/ImageUpload'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Success, TextArea, TextField } from '../components/ui'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, TextArea, TextField } from '../components/ui'
 import { api, fileUrl } from '../lib/api'
 import { toJson } from '../lib/formData'
 import type { CommitteeMember, Data } from '../lib/types'
@@ -45,15 +46,13 @@ function MemberPanel({ member, onSaved }: { member: CommitteeMember; onSaved: ()
 
 export function CommitteePage() {
   const [isAdding, setIsAdding] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Data<CommitteeMember[]>>('/admin/committee')
-  const saved = () => { setMessage('সংরক্ষণ হয়েছে।'); setIsAdding(false); reload() }
+  const saved = () => { toast.success('সংরক্ষণ হয়েছে।'); setIsAdding(false); reload() }
   return (
     <>
       <PageTitle title="পরিচালনা কমিটি" text="ওয়েবসাইটের কমিটি পাতায় কারা থাকবেন। মোবাইল নম্বর সাইটে দেখানো হয় না">
         <Button onClick={() => setIsAdding(!isAdding)}>+ নতুন সদস্য</Button>
       </PageTitle>
-      {message && <Success>{message}</Success>}
       {isAdding && <Panel title="নতুন কমিটি সদস্য"><MemberForm onCancel={() => setIsAdding(false)} onSubmit={async (values) => { await api.post('/admin/committee', values); saved() }} /></Panel>}
       <Async state={state}>
         {({ data }) => (data.length ? <div className="grid items-start gap-6 xl:grid-cols-2">{data.map((member) => <MemberPanel key={member.id} member={member} onSaved={saved} />)}</div> : <p className="text-muted">এখনো কোনো সদস্য নেই।</p>)}

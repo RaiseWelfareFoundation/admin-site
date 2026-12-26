@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, Checkbox, PageTitle, Pagination, Panel, SelectField, Success, TextField } from '../components/ui'
+import { Async, Badge, Button, Checkbox, PageTitle, Pagination, Panel, SelectField, TextField } from '../components/ui'
 import { api, asApiError, galleryPhotoUrl } from '../lib/api'
 import { toJson } from '../lib/formData'
 import type { Data, GalleryItem, Options, Page } from '../lib/types'
@@ -26,6 +27,7 @@ function Item({ item, projects, onSaved }: { item: GalleryItem; projects: Option
   async function save(values: Record<string, unknown>) {
     await api.patch(`/admin/gallery/${item.id}`, values)
     setIsEditing(false)
+    toast.success('সংরক্ষণ হয়েছে।')
     onSaved()
   }
 
@@ -55,19 +57,17 @@ function Item({ item, projects, onSaved }: { item: GalleryItem; projects: Option
 
 function Content({ projects }: { projects: Options['projects'] }) {
   const [page, setPage] = useState(1)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Page<GalleryItem>>(`/admin/gallery?page=${page}`)
 
   async function add(kind: GalleryItem['kind'], values: FormData) {
     values.set('kind', kind)
     await api.post('/admin/gallery', values)
-    setMessage(kind === 'photo' ? 'ছবি যোগ হয়েছে।' : 'ভিডিও যোগ হয়েছে।')
+    toast.success(kind === 'photo' ? 'ছবি যোগ হয়েছে।' : 'ভিডিও যোগ হয়েছে।')
     reload()
   }
 
   return (
     <>
-      {message && <Success>{message}</Success>}
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <Panel title="ছবি যোগ করুন">
           <Form resets submitLabel="ছবি যোগ করুন" onSubmit={(values) => add('photo', values)}>

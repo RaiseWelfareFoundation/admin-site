@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
+import { ToastContainer } from 'react-toastify'
 import { AdminLayout } from './components/AdminLayout'
 import { ErrorNotice } from './components/ui'
 import { AccountsPage } from './pages/AccountsPage'
@@ -71,9 +72,12 @@ export default function App() {
   const { user } = useSession()
   if (user === undefined) return <p role="status" className="p-8 text-muted">লোড হচ্ছে…</p>
   return (
-    <Routes>
-      <Route path="login" element={<LoginPage />} />
-      <Route path="*" element={user ? <SignedIn user={user} /> : <Navigate to="/login" replace />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="login" element={<LoginPage />} />
+        <Route path="*" element={user ? <SignedIn user={user} /> : <Navigate to="/login" replace />} />
+      </Routes>
+      <ToastContainer aria-label="বার্তা" className="print:hidden" toastClassName="font-sans! text-base! text-ink!" />
+    </>
   )
 }

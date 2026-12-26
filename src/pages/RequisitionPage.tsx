@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import { toast } from 'react-toastify'
 import { Form, ReasonForm } from '../components/Form'
 import { RequisitionForm } from '../components/RequisitionForm'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Success, Table, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField, TextLink } from '../components/ui'
 import { api, asApiError, fileUrl } from '../lib/api'
 import { bn, date, day, EXPENSE_STATUS, money, REQUISITION_STATUS } from '../lib/format'
 import type { Data, ExpensePage, RequisitionDetails, SessionUser } from '../lib/types'
@@ -171,12 +172,10 @@ function Details({ requisition, user, onDone }: PartProps & { user: SessionUser 
 
 export function RequisitionPage({ user }: { user: SessionUser }) {
   const { id = '' } = useParams()
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Data<RequisitionDetails>>(`/admin/requisitions/${encodeURIComponent(id)}`)
   return (
     <>
-      {message && <Success>{message}</Success>}
-      <Async state={state}>{({ data }) => <Details requisition={data} user={user} onDone={(text) => { setMessage(text); reload() }} />}</Async>
+      <Async state={state}>{({ data }) => <Details requisition={data} user={user} onDone={(text) => { toast.success(text); reload() }} />}</Async>
     </>
   )
 }

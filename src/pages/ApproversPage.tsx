@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Success, Table, TextField } from '../components/ui'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField } from '../components/ui'
 import { api, asApiError } from '../lib/api'
 import { bn, day } from '../lib/format'
 import type { Approver, Data, Page, UserRow } from '../lib/types'
@@ -40,11 +41,10 @@ function AddApprover({ onAdded }: { onAdded: () => void }) {
 }
 
 export function ApproversPage() {
-  const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [warned, setWarned] = useState<Approver | null>(null)
   const { state, reload } = useApi<Data<Approver[]>>('/admin/approvers')
-  const done = (text: string) => { setMessage(text); setError(null); setWarned(null); reload() }
+  const done = (text: string) => { toast.success(text); setError(null); setWarned(null); reload() }
   const change = (approver: Approver) => api.patch(`/admin/approvers/${approver.user_id}`, { is_active: !approver.is_active }).then(
     () => done(approver.is_active ? 'নিষ্ক্রিয় করা হয়েছে।' : 'সক্রিয় করা হয়েছে।'),
     (caught: unknown) => setError(asApiError(caught).message),
@@ -53,7 +53,6 @@ export function ApproversPage() {
   return (
     <>
       <PageTitle title="অনুমোদনকারী" text="কারা ব্যয়ের অনুমোদন দেবেন" />
-      {message && <Success>{message}</Success>}
       {error && <ErrorNotice>{error}</ErrorNotice>}
       {warned && (
         <Panel title={`${warned.full_name} এখনো ${bn(warned.waiting ?? 0)}টি রিকোজিশনে ভোট দেননি`}>

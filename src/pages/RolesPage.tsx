@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Success, Table, TextField } from '../components/ui'
+import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField } from '../components/ui'
 import { api, ApiError, asApiError } from '../lib/api'
 import { bn, day } from '../lib/format'
 import type { Data, Page, PersonalPermission, Roles, UserRow } from '../lib/types'
@@ -16,6 +17,7 @@ function RoleTable({ data: { roles, permissions }, onChanged }: { data: Roles; o
     setError(null)
     try {
       await (isGiven ? api.put(path) : api.delete(path))
+      toast.success(`${role.name}: পারমিশন ${isGiven ? 'দেওয়া' : 'তুলে নেওয়া'} হয়েছে।`)
       onChanged()
     } catch (caught) {
       setError(asApiError(caught).message)
@@ -55,7 +57,6 @@ async function findUser(mobile: string): Promise<UserRow> {
 }
 
 function PersonalPermissions({ permissions }: { permissions: Roles['permissions'] }) {
-  const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const { state, reload } = useApi<Data<PersonalPermission[]>>('/admin/user-permissions')
 
@@ -63,6 +64,7 @@ function PersonalPermissions({ permissions }: { permissions: Roles['permissions'
     setError(null)
     try {
       await api.delete(`/admin/users/${user_id}/permissions/${permission}`)
+      toast.success('বিশেষ পারমিশন তুলে নেওয়া হয়েছে।')
       reload()
     } catch (caught) {
       setError(asApiError(caught).message)
@@ -72,7 +74,6 @@ function PersonalPermissions({ permissions }: { permissions: Roles['permissions'
   return (
     <Panel title="ব্যক্তির জন্য বিশেষ পারমিশন">
       <p className="text-sm text-muted">রোলের উপর বাড়তি দেওয়া (+) বা কেড়ে নেওয়া (−)। কেড়ে নেওয়া সবসময় জেতে।</p>
-      {message && <Success>{message}</Success>}
       {error && <ErrorNotice>{error}</ErrorNotice>}
       <Form
         submitLabel="সংরক্ষণ করুন"
@@ -80,7 +81,7 @@ function PersonalPermissions({ permissions }: { permissions: Roles['permissions'
         onSubmit={async (values) => {
           const user = await findUser(String(values.get('mobile')))
           await api.put(`/admin/users/${user.id}/permissions/${String(values.get('permission'))}`, { effect: values.get('effect') })
-          setMessage(`${user.full_name ?? user.mobile}-এর পারমিশন সংরক্ষণ হয়েছে।`)
+          toast.success(`${user.full_name ?? user.mobile}-এর পারমিশন সংরক্ষণ হয়েছে।`)
           reload()
         }}
       >

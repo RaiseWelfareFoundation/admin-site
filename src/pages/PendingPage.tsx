@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form, ReasonForm } from '../components/Form'
-import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Success, Table, Tabs, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '../components/ui'
 import { api } from '../lib/api'
 import { date, money, SOURCE_LABEL, today } from '../lib/format'
 import type { Data, Options, Page, PendingCollection, SourceType } from '../lib/types'
@@ -37,14 +38,12 @@ export function PendingPage({ mayDeposit }: { mayDeposit: boolean }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['value']>('')
   const [page, setPage] = useState(1)
   const [voiding, setVoiding] = useState<PendingCollection | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Page<PendingCollection>>(`/admin/pending-collections?page=${page}${filter && `&status=${filter}`}`)
-  const done = (text: string) => { setMessage(text); setVoiding(null); reload() }
+  const done = (text: string) => { toast.success(text); setVoiding(null); reload() }
 
   return (
     <>
       <PageTitle title="অমীমাংসিত কালেকশন" text="যাঁদের কাছে টাকা আছে কিন্তু এখনো অ্যাকাউন্টে জমা হয়নি" />
-      {message && <Success>{message}</Success>}
       <Panel title="নতুন লগ"><NewLog onSaved={(log) => done(`${log.log_no} লেখা হয়েছে।`)} /></Panel>
       {voiding && (
         <Panel title={`লগ বাতিল: ${voiding.log_no} · ${money(voiding.amount)}`}>
@@ -69,7 +68,7 @@ export function PendingPage({ mayDeposit }: { mayDeposit: boolean }) {
                     <td><Badge tone={STATUS[log.status].tone}>{STATUS[log.status].label}</Badge>{log.void_reason && <div className="text-sm text-muted">{log.void_reason}</div>}</td>
                     <td><div className="flex flex-wrap gap-2">
                       {mayDeposit && (log.status === 'open' || log.status === 'partial') && <TextLink to={`/incomes?log=${log.id}`}>জমা নিন →</TextLink>}
-                      {log.status === 'open' && <Button size="small" variant="chip" onClick={() => { setMessage(null); setVoiding(log) }}>বাতিল</Button>}
+                      {log.status === 'open' && <Button size="small" variant="chip" onClick={() => { setVoiding(log) }}>বাতিল</Button>}
                     </div></td>
                   </tr>
                 ))}

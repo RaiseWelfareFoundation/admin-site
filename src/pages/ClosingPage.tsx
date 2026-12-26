@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { DownloadLink } from '../components/DownloadLink'
 import { FileLinks } from '../components/FileLinks'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Success, Table, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Table, TextField, TextLink } from '../components/ui'
 import { api } from '../lib/api'
 import { withoutEmptyFiles } from '../lib/formData'
 import { date, day, isZero, money, month } from '../lib/format'
@@ -45,7 +46,7 @@ function AccountRow({ account, month, mayMatch, onSaved }: { account: MatchedAcc
   return (
     <>
       <tr>
-        <td>{account.name} ({account.code})</td>
+        <td>{account.name}</td>
         <td>{account.statement_balance === null ? '—' : money(account.statement_balance)}</td>
         <td>{money(account.book_balance)}</td>
         <td className={differs ? 'font-semibold text-brand' : ''}>{account.difference === null ? '—' : money(account.difference)}{account.note && <div className="text-sm font-normal text-muted">{account.note}</div>}</td>
@@ -101,13 +102,11 @@ function ClosedMonths({ closed, mayDownload }: { closed: ClosedMonth[]; mayDownl
 }
 
 export function ClosingPage({ mayMatch, mayClose, mayDownload }: { mayMatch: boolean; mayClose: boolean; mayDownload: boolean }) {
-  const [message, setMessage] = useState<string | null>(null)
   const { state, reload } = useApi<Data<Closing>>('/admin/closing')
-  const saved = (text: string) => { setMessage(text); reload() }
+  const saved = (text: string) => { toast.success(text); reload() }
   return (
     <>
       <PageTitle title="ব্যাংক মিল ও মাস বন্ধ" text="প্রতি মাসে ব্যাংকের কাগজের সঙ্গে আমাদের হিসাব মিলিয়ে মাস বন্ধ করা হয়" />
-      {message && <Success>{message}</Success>}
       <Async state={state}>
         {({ data: { status, closed } }) => (
           <>

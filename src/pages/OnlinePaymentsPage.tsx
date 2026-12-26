@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { Form } from '../components/Form'
-import { Async, Badge, Button, ErrorNotice, PageTitle, Pagination, Panel, Success, Table, Tabs, TextField, TextLink } from '../components/ui'
+import { Async, Badge, Button, ErrorNotice, PageTitle, Pagination, Panel, Table, Tabs, TextField, TextLink } from '../components/ui'
 import { api, asApiError } from '../lib/api'
 import { bn, moment, money } from '../lib/format'
 import type { Data, OnlinePayment, OnlinePaymentPage } from '../lib/types'
@@ -56,19 +57,19 @@ export function OnlinePaymentsPage() {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [busy, setBusy] = useState<number | null>(null)
-  const [message, setMessage] = useState<{ isError: boolean; text: string } | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const query = new URLSearchParams({ status: filter, search, page: String(page) })
   const { state, reload } = useApi<OnlinePaymentPage>(`/admin/online-payments?${query}`)
 
   async function check(payment: OnlinePayment) {
     setBusy(payment.id)
-    setMessage(null)
+    setError(null)
     try {
       const { answer } = await api.post<Data<OnlinePayment> & { answer: keyof typeof ANSWER | null }>(`/admin/online-payments/${payment.id}/check`)
-      setMessage({ isError: false, text: `${payment.payment_no}: ${ANSWER[answer ?? 'paid']}` })
+      toast[answer === null || answer === 'paid' ? 'success' : 'info'](`${payment.payment_no}: ${ANSWER[answer ?? 'paid']}`)
       reload()
-    } catch (error) {
-      setMessage({ isError: true, text: asApiError(error).message })
+    } catch (caught) {
+      setError(asApiError(caught).message)
     } finally {
       setBusy(null)
     }
@@ -77,7 +78,7 @@ export function OnlinePaymentsPage() {
   return (
     <>
       <PageTitle title="অনলাইন পেমেন্ট" text="বিকাশ টাকা নিশ্চিত করলে আয় ও রসিদ নিজে থেকেই তৈরি হয়। হাতে করে কোনো পেমেন্ট সফল দেখানো যায় না।" />
-      {message && (message.isError ? <ErrorNotice>{message.text}</ErrorNotice> : <Success>{message.text}</Success>)}
+      {error && <ErrorNotice>{error}</ErrorNotice>}
       <Panel>
         <Form submitLabel="খুঁজুন" onSubmit={async (values) => { setSearch(String(values.get('search') ?? '')); setPage(1) }}>
           <div className="max-w-md"><TextField label="পেমেন্ট নম্বর, TrxID বা মোবাইল" name="search" required={false} /></div>

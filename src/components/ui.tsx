@@ -81,10 +81,6 @@ export function ErrorNotice({ children }: { children: ReactNode }) {
   return <div role="alert" className="rounded-xl border border-brand bg-rose-soft px-4 py-3 text-base text-brand-dark">{children}</div>
 }
 
-export function Success({ children }: { children: ReactNode }) {
-  return <div role="status" className="rounded-xl bg-success-soft px-4 py-3 text-base font-semibold text-success">{children}</div>
-}
-
 export function Badge({ tone, children }: { tone: 'good' | 'wait' | 'bad' | 'plain'; children: ReactNode }) {
   const tones = { good: 'bg-success-soft text-success', wait: 'bg-gold-soft text-gold-ink', bad: 'bg-rose-soft text-brand', plain: 'bg-line text-ink' }
   return <span className={`inline-block rounded-full px-3 py-0.5 text-sm font-semibold whitespace-nowrap ${tones[tone]}`}>{children}</span>

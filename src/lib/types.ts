@@ -26,8 +26,8 @@ export interface Page<T> extends Data<T[]> {
 }
 
 export interface Options {
-  projects: { id: number; code: string; title: string }[]
-  accounts: { id: number; code: string; name: string }[]
+  projects: { id: number; title: string }[]
+  accounts: { id: number; name: string }[]
   expense_categories: { id: number; name: string }[]
 }
 
@@ -83,7 +83,7 @@ export interface Income {
   received_on: string
   amount: Money
   overhead_amount: Money
-  project: { id: number; code: string; title: string }
+  project: { id: number; title: string }
   account_name: string
   donor: Person & { id: number }
   is_anonymous: boolean
@@ -121,7 +121,6 @@ export interface PendingCollection {
 
 export interface Project {
   id: number
-  code: string
   title: string
   kind: 'project' | 'fund'
   category: ProjectCategory
@@ -168,7 +167,6 @@ export interface GalleryItem {
 
 export interface Account {
   id: number
-  code: string
   name: string
   type: AccountType
   account_no: string | null
@@ -232,7 +230,7 @@ export interface Requisition {
   amount: Money
   needed_by: string | null
   status: RequisitionStatus
-  project: { id: number; code: string; title: string; is_restricted: boolean; available: Money }
+  project: { id: number; title: string; is_restricted: boolean; available: Money }
   available_after: Money
   available_at_submit: Money | null
   requested_by: string | null
@@ -375,7 +373,6 @@ export interface Trail {
 
 export interface MatchedAccount {
   id: number
-  code: string
   name: string
   book_balance: Money
   statement_balance: Money | null

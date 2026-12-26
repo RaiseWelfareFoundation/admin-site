@@ -20,13 +20,10 @@ export function ProjectForm({ project, onSave }: { project?: ProjectDetails; onS
     <Form submitLabel="সংরক্ষণ করুন" onSubmit={(values) => onSave(toJson(values, isOperating ? ['is_public'] : ['is_public', 'is_restricted', 'overhead_applicable']))}>
       <Fields>
         {!project && (
-          <>
-            <SelectField label="ধরন" name="kind" value={kind} onChange={(event) => setKind(event.target.value)}>
-              <option value="project">প্রকল্প (শুরু ও শেষ আছে)</option>
-              <option value="fund">তহবিল (সারা বছর চলে)</option>
-            </SelectField>
-            <TextField label="কোড (পরে বদলানো যাবে না)" name="code" placeholder={isFund ? 'F-001' : 'P-001'} maxLength={20} />
-          </>
+          <SelectField label="ধরন" name="kind" value={kind} onChange={(event) => setKind(event.target.value)}>
+            <option value="project">প্রকল্প (শুরু ও শেষ আছে)</option>
+            <option value="fund">তহবিল (সারা বছর চলে)</option>
+          </SelectField>
         )}
         <TextField label="নাম" name="title" maxLength={200} defaultValue={project?.title} />
         {!isOperating && (
