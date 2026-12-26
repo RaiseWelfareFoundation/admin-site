@@ -12,14 +12,25 @@ import { useApi } from '../lib/useApi'
 const TYPES: AccountType[] = ['bank', 'bkash', 'nagad', 'cash', 'gateway', 'other']
 
 function AccountForm({ account, onSubmit, onCancel }: { account?: Account; onSubmit: (values: Record<string, unknown>) => Promise<void>; onCancel: () => void }) {
+  const [type, setType] = useState<string>(account?.type ?? 'bank')
+  const isBank = type === 'bank'
   return (
     <Form submitLabel="সংরক্ষণ করুন" onCancel={onCancel} onSubmit={(values) => onSubmit(toJson(values, account ? ['is_public', 'is_active'] : ['is_public']))}>
       <Fields>
         {!account && (
-          <SelectField label="ধরন (পরে বদলানো যাবে না)" name="type" defaultValue="bank">{TYPES.map((type) => <option key={type} value={type}>{METHOD_LABEL[type]}</option>)}</SelectField>
+          <SelectField label="ধরন (পরে বদলানো যাবে না)" name="type" value={type} onChange={(event) => setType(event.target.value)}>{TYPES.map((type) => <option key={type} value={type}>{METHOD_LABEL[type]}</option>)}</SelectField>
         )}
-        <TextField label="নাম" name="name" maxLength={120} defaultValue={account?.name} />
-        <TextField label="অ্যাকাউন্ট বা মোবাইল নম্বর" name="account_no" maxLength={40} required={false} defaultValue={account?.account_no ?? ''} />
+        <TextField label="তালিকায় যে নাম দেখাবে" name="name" maxLength={120} defaultValue={account?.name} />
+        <TextField label={isBank ? 'অ্যাকাউন্ট নম্বর' : 'অ্যাকাউন্ট বা মোবাইল নম্বর'} name="account_no" maxLength={40} required={isBank} defaultValue={account?.account_no ?? ''} />
+        {isBank && (
+          <>
+            <TextField label="ব্যাংকের নাম" name="bank_name" maxLength={120} defaultValue={account?.bank_name ?? ''} />
+            <TextField label="অ্যাকাউন্টের নাম (ব্যাংকে যেমন আছে)" name="account_name" maxLength={150} defaultValue={account?.account_name ?? ''} />
+            <TextField label="শাখা" name="branch" maxLength={120} defaultValue={account?.branch ?? ''} />
+            <TextField label="রাউটিং নম্বর (৯ অঙ্ক)" name="routing_no" inputMode="numeric" maxLength={20} defaultValue={account?.routing_no ?? ''} />
+            <TextField label="SWIFT কোড (থাকলে; ওয়েবসাইটে দেখানো হয় না)" name="swift_code" maxLength={20} required={false} defaultValue={account?.swift_code ?? ''} />
+          </>
+        )}
       </Fields>
       <div className="flex flex-wrap gap-6">
         <Checkbox label="ওয়েবসাইটের দানের পাতায় দেখান" name="is_public" defaultChecked={account?.is_public} />
@@ -37,6 +48,8 @@ function AccountPanel({ account, onSaved }: { account: Account; onSaved: () => v
         {account.qr_file_id && <img src={fileUrl(account.qr_file_id)} alt="পেমেন্ট QR" className="size-32 rounded-lg border border-line object-contain" />}
         <div>
           <div className="text-sm text-muted">{METHOD_LABEL[account.type]} · {account.account_no ?? '—'} · আইডি {account.id}</div>
+          {account.bank_name && <div className="text-sm text-muted">{account.bank_name}, {account.branch} শাখা · {account.account_name}</div>}
+          {account.routing_no && <div className="text-sm text-muted">রাউটিং {account.routing_no}{account.swift_code && ` · SWIFT ${account.swift_code}`}</div>}
           <div className="font-serif text-2xl font-bold text-brand">{money(account.balance)}</div>
           <div className="flex flex-wrap gap-1"><Badge tone={account.is_public ? 'good' : 'plain'}>{account.is_public ? 'ওয়েবসাইটে আছে' : 'ওয়েবসাইটে নেই'}</Badge>{!account.is_active && <Badge tone="bad">বন্ধ</Badge>}</div>
         </div>

@@ -170,6 +170,11 @@ export interface Account {
   name: string
   type: AccountType
   account_no: string | null
+  bank_name: string | null
+  account_name: string | null
+  branch: string | null
+  routing_no: string | null
+  swift_code: string | null
   is_public: boolean
   is_active: boolean
   balance: Money
