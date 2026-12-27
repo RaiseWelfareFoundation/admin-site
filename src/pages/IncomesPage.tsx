@@ -38,7 +38,7 @@ function EntryForm({ options, onSaved }: { options: Options; onSaved: (income: I
         <SelectField label="উৎস" name="source_type" value={source} onChange={(event) => setSource(event.target.value)}>
           {SOURCES.map((value) => <option key={value} value={value}>{SOURCE_LABEL[value]}</option>)}
         </SelectField>
-        <TextField label="নোট" name="note" required={false} maxLength={300} />
+        <TextField label="নোট" name="note" hint="অন্য কেউ টাকা সংগ্রহ করলে তাঁর নাম লিখুন" required={false} maxLength={300} />
         <TextField label={source === 'opening' ? 'প্রমাণের ফাইল (আবশ্যিক)' : 'স্লিপের ছবি বা PDF (ঐচ্ছিক)'} name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required={source === 'opening'} />
       </Fields>
       <div className="flex flex-wrap gap-6">

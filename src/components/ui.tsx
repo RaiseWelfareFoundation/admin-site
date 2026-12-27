@@ -39,12 +39,13 @@ export function Panel({ title, children }: { title?: string; children: ReactNode
 
 const INPUT = 'w-full rounded-xl border border-field bg-white px-3.5 py-2.5 text-base placeholder:text-field'
 
-export function TextField({ label, ...props }: ComponentProps<'input'> & { label: string }) {
+export function TextField({ label, hint, ...props }: ComponentProps<'input'> & { label: string; hint?: string }) {
   const id = useId()
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[15px] font-semibold">{label}</label>
-      <input id={id} required className={INPUT} {...props} />
+      <input id={id} required className={INPUT} aria-describedby={hint && `${id}-hint`} {...props} />
+      {hint && <p id={`${id}-hint`} className="text-sm text-muted">{hint}</p>}
     </div>
   )
 }
