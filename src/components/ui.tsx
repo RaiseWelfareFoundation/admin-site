@@ -19,6 +19,11 @@ export function TextLink({ className = '', ...props }: LinkProps) {
   return <Link className={`font-semibold text-brand hover:text-brand-dark ${className}`} {...props} />
 }
 
+/** Points to where the content will appear, and turns round once it is open. */
+export function Chevron({ isUp }: { isUp: boolean }) {
+  return <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 fill-none stroke-current stroke-2 transition-transform ${isUp ? 'rotate-180' : ''}`}><path d="M2 4l4 4 4-4" /></svg>
+}
+
 export function Card({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-5 rounded-2xl bg-white p-8">{children}</div>
 }

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import type { SessionUser } from '@libraries/types'
 import { menuGroupsFor, type MenuGroup } from '@components/menu'
+import { Chevron } from '@components/ui'
 
 const ROW = 'rounded-lg px-3.5 py-2.5 text-base'
 
@@ -15,7 +16,7 @@ function Group({ group, isOpen, isCurrent, onToggle, onOpen }: { group: MenuGrou
     <div>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={onToggle} className={`flex w-full items-center justify-between gap-3 text-left hover:bg-white/10 ${ROW} ${isCurrent ? 'font-semibold text-gold' : ''}`}>
         {group.label}
-        <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 shrink-0 fill-none stroke-current stroke-2 transition-transform ${isOpen ? 'rotate-180' : ''}`}><path d="M2 4l4 4 4-4" /></svg>
+        <Chevron isUp={isOpen} />
       </button>
       <div id={id} hidden={!isOpen} className="mt-1 ml-3.5 border-l border-white/15 pl-2">
         <div className="flex flex-col gap-1">{group.items.map(({ to, label }) => <MenuLink key={to} to={to} label={label} onOpen={onOpen} />)}</div>

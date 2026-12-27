@@ -75,7 +75,7 @@ export default function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="*" element={user ? <SignedIn user={user} /> : <Navigate to="/login" replace />} />
       </Routes>
-      <ToastContainer aria-label="বার্তা" className="print:hidden" toastClassName="font-sans! text-base! text-ink!" />
+      <ToastContainer aria-label="বার্তা" className="print:hidden!" toastClassName="font-sans! text-base! text-ink!" />
     </>
   )
 }
