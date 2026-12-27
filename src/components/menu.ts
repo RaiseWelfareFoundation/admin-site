@@ -42,7 +42,6 @@ const MENU: MenuGroup[] = [
     label: 'ব্যাংক ও হিসাব',
     items: [
       { to: '/accounts', label: 'অ্যাকাউন্ট', permissions: ['account.manage'] },
-      { to: '/transfers', label: 'ট্রান্সফার', permissions: ['account.manage'] },
       { to: '/ledger', label: 'খতিয়ান', permissions: ['ledger.view'] },
       { to: '/closing', label: 'ব্যাংক মিল ও মাস বন্ধ', permissions: ['ledger.view', 'reconcile.manage', 'period.close'] },
     ],
