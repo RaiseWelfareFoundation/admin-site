@@ -15,7 +15,6 @@ import { IncomesPage } from '@pages/IncomesPage'
 import { LoginPage } from '@pages/LoginPage'
 import { OnlinePaymentsPage } from '@pages/OnlinePaymentsPage'
 import { PaymentsPage } from '@pages/PaymentsPage'
-import { PendingPage } from '@pages/PendingPage'
 import { ProjectPage } from '@pages/ProjectPage'
 import { ProjectsPage } from '@pages/ProjectsPage'
 import { ReceiptPage } from '@pages/ReceiptPage'
@@ -45,7 +44,6 @@ function SignedIn({ user }: { user: SessionUser }) {
         <Route path="online-payments" element={only('payment.verify', <OnlinePaymentsPage />)} />
         <Route path="incomes" element={only('income.view', <IncomesPage mayEnter={may('income.create')} mayVoid={may('income.void')} />)} />
         <Route path="incomes/:id/receipt" element={only('income.view', <ReceiptPage />)} />
-        <Route path="pending" element={only('pending.manage', <PendingPage mayDeposit={may('income.create') && may('income.view')} />)} />
         <Route path="requisitions" element={<RequisitionsPage user={user} />} />
         <Route path="requisitions/:id" element={<RequisitionPage user={user} />} />
         <Route path="expenses" element={only('expense.view', <ExpensesPage mayRelease={may('expense.create')} />)} />

@@ -91,7 +91,7 @@ function IncomeFacts({ income }: { income: Income }) {
       <Facts facts={[
         ['দাতা', income.donor.full_name ?? income.donor.mobile ?? 'অজ্ঞাতনামা'], ['টাকা', money(income.amount)], ['কবে এসেছে', date(income.received_on)], ['প্রকল্প', income.project.title],
         ['অ্যাকাউন্ট', income.account_name], ['পরিচালনা (১৫%)', money(income.overhead_amount)], ['উৎস', SOURCE_LABEL[income.source_type]], ['TrxID', income.trx_id ?? '—'],
-        ['অমীমাংসিত লগ', income.pending_log_no ? bn(income.pending_log_no) : '—'], ['কে লিখেছেন', income.created_by ?? '—'],
+        ['নোট', income.note ?? '—'], ['কে লিখেছেন', income.created_by ?? '—'],
       ]} />
     </Panel>
   )

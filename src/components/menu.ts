@@ -33,7 +33,6 @@ const MENU: MenuGroup[] = [
       { to: '/payments', label: 'দান যাচাই', permissions: ['payment.verify'] },
       { to: '/online-payments', label: 'অনলাইন পেমেন্ট', permissions: ['payment.verify'] },
       { to: '/incomes', label: 'আয়', permissions: ['income.view'] },
-      { to: '/pending', label: 'অমীমাংসিত কালেকশন', permissions: ['pending.manage'] },
       { to: '/requisitions', label: 'রিকোজিশন', permissions: ['requisition.view', 'requisition.create'] },
       { to: '/expenses', label: 'ব্যয়', permissions: ['expense.view'] },
     ],

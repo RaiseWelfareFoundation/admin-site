@@ -89,7 +89,6 @@ export interface Income {
   is_anonymous: boolean
   source_type: SourceType
   trx_id: string | null
-  pending_log_no: string | null
   note: string | null
   proof_ids: number[]
   created_by: string | null
@@ -100,23 +99,6 @@ export interface Income {
 }
 export interface IncomePage extends Page<Income> {
   total_amount: Money
-}
-
-export interface PendingCollection {
-  id: number
-  log_no: string
-  collected_on: string
-  held_by: Person
-  donor: Person | null
-  project_id: number | null
-  project_title: string | null
-  source_type: SourceType
-  amount: Money
-  deposited: Money | null
-  remaining: Money | null
-  status: 'open' | 'partial' | 'settled' | 'voided'
-  note: string | null
-  void_reason: string | null
 }
 
 export interface Project {
@@ -423,7 +405,6 @@ export interface Report {
 export interface Dashboard {
   collected: Money
   spent: Money
-  held: { logs: number; amount: Money }
   position: { cash_in_accounts: Money; reserved_restricted: Money; free_cash: Money; deficit_total: Money }
   accounts: { id: number; name: string; balance: Money }[]
   operating: { overhead_received: Money; income: Money; spent: Money; available: Money } | null

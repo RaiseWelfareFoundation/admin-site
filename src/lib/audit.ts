@@ -5,10 +5,11 @@ export const ACTION_LABEL: Record<string, string> = {
   download: 'ডাউনলোড করেছেন', login: 'লগইন করেছেন',
 }
 
+/** pending_collections no longer exists, but its old entries stay in the log. */
 export const TABLE_LABEL: Record<string, string> = {
   incomes: 'আয়', payments: 'পেমেন্ট', pending_collections: 'অমীমাংসিত লগ', requisitions: 'রিকোজিশন', requisition_approvals: 'রিকোজিশনের ভোট', expenses: 'ব্যয়',
   expense_items: 'খরচের বিবরণ', fund_returns: 'ফেরত', expense_categories: 'খরচের খাত', transfers: 'ট্রান্সফার', account_reconciliations: 'ব্যাংক মিল', closed_periods: 'মাস বন্ধ',
-  accounts: 'অ্যাকাউন্ট', settings: 'সেটিংস', users: 'ব্যবহারকারী', role_permissions: 'রোলের পারমিশন', user_permissions: 'ব্যক্তির পারমিশন', approvers: 'অনুমোদনকারী',
+  accounts: 'অ্যাকাউন্ট', settings: 'সেটিংস', users: 'ব্যবহারকারী', permissions: 'পারমিশন', role_permissions: 'রোলের পারমিশন', user_permissions: 'ব্যক্তির পারমিশন', approvers: 'অনুমোদনকারী',
   attachments: 'ফাইল', projects: 'প্রকল্প',
 }
 

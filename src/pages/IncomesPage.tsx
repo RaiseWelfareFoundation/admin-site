@@ -6,15 +6,14 @@ import { Async, Badge, Button, Checkbox, Fields, PageTitle, Pagination, Panel, S
 import { api, fileUrl } from '@libraries/api'
 import { withoutEmptyFiles } from '@libraries/formData'
 import { bn, date, money, SOURCE_LABEL, today } from '@libraries/format'
-import type { Data, Income, IncomePage, Options, Page, PendingCollection, SourceType } from '@libraries/types'
+import type { Data, Income, IncomePage, Options, SourceType } from '@libraries/types'
 import { useApi } from '@libraries/useApi'
 
 const SOURCES: SourceType[] = ['individual', 'mosque', 'event', 'other', 'opening']
 
-function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: PendingCollection[]; logId: string; onSaved: (income: Income) => void }) {
-  const log = logs.find(({ id }) => String(id) === logId)
+function EntryForm({ options, onSaved }: { options: Options; onSaved: (income: Income) => void }) {
   const [isUnknown, setIsUnknown] = useState(false)
-  const [source, setSource] = useState<string>(log?.source_type ?? 'individual')
+  const [source, setSource] = useState<string>('individual')
 
   async function save(values: FormData) {
     onSaved((await api.post<Data<Income>>('/admin/incomes', withoutEmptyFiles(values))).data)
@@ -23,7 +22,7 @@ function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: 
   return (
     <Form submitLabel="সংরক্ষণ ও রসিদ তৈরি" onSubmit={save}>
       <Fields>
-        <SelectField label="প্রকল্প বা তহবিল" name="project_id" required defaultValue={log?.project_id ?? ''}>
+        <SelectField label="প্রকল্প বা তহবিল" name="project_id" required defaultValue="">
           <option value="" disabled>বেছে নিন</option>
           {options.projects.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
         </SelectField>
@@ -32,16 +31,12 @@ function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: 
           {options.accounts.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </SelectField>
         <TextField label="টাকা পাওয়ার তারিখ" name="received_on" type="date" max={today()} defaultValue={today()} />
-        <TextField label="টাকার পরিমাণ (৳)" name="amount" inputMode="decimal" placeholder="যেমন ৫০০০" defaultValue={log?.remaining ?? ''} />
-        <TextField label="দাতার মোবাইল নম্বর" name="donor_mobile" type="tel" placeholder="01XXXXXXXXX" disabled={isUnknown} defaultValue={log?.donor?.mobile ?? ''} />
+        <TextField label="টাকার পরিমাণ (৳)" name="amount" inputMode="decimal" placeholder="যেমন ৫০০০" />
+        <TextField label="দাতার মোবাইল নম্বর" name="donor_mobile" type="tel" placeholder="01XXXXXXXXX" disabled={isUnknown} />
         <TextField label="দাতার নাম (নতুন দাতা হলে)" name="donor_name" maxLength={120} required={false} disabled={isUnknown} />
         <TextField label="TrxID / রেফারেন্স" name="trx_id" required={false} maxLength={60} />
         <SelectField label="উৎস" name="source_type" value={source} onChange={(event) => setSource(event.target.value)}>
           {SOURCES.map((value) => <option key={value} value={value}>{SOURCE_LABEL[value]}</option>)}
-        </SelectField>
-        <SelectField label="অমীমাংসিত লগ (ঐচ্ছিক)" name="pending_collection_id" defaultValue={logId}>
-          <option value="">নেই</option>
-          {logs.map(({ id, log_no, held_by, remaining }) => <option key={id} value={id}>{log_no} · {held_by.full_name} · বাকি {money(remaining ?? '0')}</option>)}
         </SelectField>
         <TextField label="নোট" name="note" required={false} maxLength={300} />
         <TextField label={source === 'opening' ? 'প্রমাণের ফাইল (আবশ্যিক)' : 'স্লিপের ছবি বা PDF (ঐচ্ছিক)'} name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required={source === 'opening'} />
@@ -56,31 +51,18 @@ function EntryForm({ options, logs, logId, onSaved }: { options: Options; logs: 
 }
 
 function NewIncome({ onSaved }: { onSaved: (income: Income) => void }) {
-  const [params, setParams] = useSearchParams()
   const [entry, setEntry] = useState(1)
   const { state: options } = useApi<Data<Options>>('/admin/options')
-  const { state: open, reload: reloadOpen } = useApi<Page<PendingCollection>>('/admin/pending-collections?status=open')
-  const { state: partial, reload: reloadPartial } = useApi<Page<PendingCollection>>('/admin/pending-collections?status=partial')
-  // Someone without pending.manage gets no list of logs, but may still enter income.
-  const logs = [open, partial].flatMap((state) => (state.status === 'ready' ? state.data.data : []))
 
   // A fresh form each time: a tick left on "unknown donor" would hide the next donor.
   function saved(income: Income) {
-    const next = new URLSearchParams(params)
-    next.delete('log')
-    setParams(next, { replace: true })
     setEntry(entry + 1)
-    reloadOpen()
-    reloadPartial()
     onSaved(income)
   }
 
-  if (open.status === 'loading' || partial.status === 'loading') return <p role="status" className="text-muted">লোড হচ্ছে…</p>
   return (
     <Async state={options}>
-      {({ data }) => (
-        <EntryForm key={`${entry}-${params.get('log')}`} options={data} logs={logs} logId={params.get('log') ?? ''} onSaved={saved} />
-      )}
+      {({ data }) => <EntryForm key={entry} options={data} onSaved={saved} />}
     </Async>
   )
 }
@@ -90,7 +72,7 @@ function Row({ income, onVoid }: { income: Income; onVoid: (() => void) | null }
   return (
     <tr>
       <td>{date(income.received_on)}</td>
-      <td>{income.project.title}<div className="text-sm text-muted">{SOURCE_LABEL[income.source_type]}{income.pending_log_no && ` · ${income.pending_log_no}`}</div></td>
+      <td>{income.project.title}<div className="text-sm text-muted">{SOURCE_LABEL[income.source_type]}</div></td>
       <td>{income.donor.full_name ?? '—'}<div className="text-sm text-muted">{income.donor.mobile}</div></td>
       <td>{income.account_name}<div className="text-sm text-muted">{income.trx_id}</div></td>
       <td>

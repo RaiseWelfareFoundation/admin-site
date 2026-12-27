@@ -20,7 +20,7 @@ function Summary({ user }: { user: SessionUser }) {
   const linkIf = (permission: string, to: string) => (user.permissions.includes(permission) ? to : undefined)
   return (
     <Async state={state}>
-      {({ data: { collected, spent, position, held, waiting, accounts, operating, projects, recent } }) => (
+      {({ data: { collected, spent, position, waiting, accounts, operating, projects, recent } }) => (
         <>
           <Stats stats={[
             { label: 'মোট সংগ্রহ', value: money(collected) }, { label: 'মোট ব্যয়', value: money(spent), note: 'রিলিজ − ফেরত' }, { label: 'অ্যাকাউন্টে আছে', value: money(position.cash_in_accounts), note: 'সংগ্রহ − ব্যয়' },
@@ -31,7 +31,7 @@ function Summary({ user }: { user: SessionUser }) {
             { label: 'বিবরণ বাকি আছে এমন রিলিজ', value: `${bn(waiting.unexplained)}টি`, to: linkIf('expense.view', '/expenses') },
           ]} />
           <div className="grid items-start gap-6 xl:grid-cols-3">
-            <Panel title="ফান্ড এখন কোথায়"><Lines lines={[...accounts.map(({ name, balance }): [string, string] => [name, balance]), [`ব্যক্তির কাছে (${bn(held.logs)}টি লগ, ফান্ডে আসেনি)`, held.amount]]} /></Panel>
+            <Panel title="ফান্ড এখন কোথায়"><Lines lines={accounts.map(({ name, balance }) => [name, balance])} /></Panel>
             <Panel title="মুক্ত ও সীমাবদ্ধ তহবিল">
               <Lines lines={[['অ্যাকাউন্টে মোট টাকা', position.cash_in_accounts], ['সীমাবদ্ধ তহবিলের জন্য আলাদা', position.reserved_restricted], ['অন্য প্রকল্প খরচ করতে পারবে', position.free_cash], ['প্রকল্পের মোট ঘাটতি', position.deficit_total]]} />
             </Panel>
