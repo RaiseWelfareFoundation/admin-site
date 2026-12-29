@@ -1,4 +1,5 @@
-const BASE = '/api/v1'
+/** Empty when the site and the API share one address. Checked by vite.config.ts when the site is built. */
+const BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`
 const UNREACHABLE = 'সার্ভারের সঙ্গে যোগাযোগ করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।'
 
 type FieldErrors = Record<string, string>
@@ -47,6 +48,8 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
     response = await fetch(BASE + path, {
       method,
       signal,
+      // With the login cookie, also when the API has its own address.
+      credentials: 'include',
       headers: {
         Accept: 'application/json',
         'X-XSRF-TOKEN': csrfToken(),
