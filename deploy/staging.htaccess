@@ -1,0 +1,21 @@
+# The .htaccess of the staging site, put in place by .github/workflows/deploy-staging.yml.
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+# React knows the addresses of the pages. A missing file must stay "not found" instead of showing a page.
+RewriteCond %{REQUEST_URI} !^/(assets|api|\.well-known)/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  # Search engines must not list a site with demo data.
+  Header always set X-Robots-Tag "noindex"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  # A new version is seen at once. The names of the files in assets/ change with their content.
+  Header set Cache-Control "no-cache"
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?|png|jpe?g|svg|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

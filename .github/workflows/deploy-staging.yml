@@ -1,0 +1,107 @@
+name: Deploy staging
+
+# Secrets:   STAGING_SSH_KEY          private key made only for this, without a passphrase
+#            STAGING_SSH_KNOWN_HOSTS  output of: ssh-keyscan -p <port> <host>
+#            STAGING_SSH_HOST, STAGING_SSH_USER
+#            STAGING_PATH             full path of the folder the domain points to
+# Variables: VITE_API_URL             address of the API, such as https://api.example.org (every visitor's browser sees it)
+#            VITE_PUBLIC_SITE_URL     address of the public site, for the links to it
+#            STAGING_URL              address of this site, such as https://admin.example.org
+#            STAGING_SSH_PORT         optional, default 22
+
+on:
+  push:
+    branches:
+      - staging/deploy
+
+permissions:
+  contents: read
+
+# One at a time, and never stopped halfway.
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SERVER_PATH: ${{ secrets.STAGING_PATH }}
+      SITE: ${{ vars.STAGING_URL }}
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+      VITE_PUBLIC_SITE_URL: ${{ vars.VITE_PUBLIC_SITE_URL }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Prepare the connection
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          SSH_PORT: ${{ vars.STAGING_SSH_PORT || '22' }}
+        run: |
+          for name in SSH_KEY KNOWN_HOSTS SSH_HOST SSH_USER SERVER_PATH SITE VITE_API_URL VITE_PUBLIC_SITE_URL; do
+            [ -n "${!name}" ] || { echo "::error::A secret or variable is missing: $name"; exit 1; }
+          done
+          # Used in commands on the server.
+          [[ $SERVER_PATH =~ ^/[A-Za-z0-9._/-]+$ ]] || { echo "::error::STAGING_PATH must be a full path without spaces."; exit 1; }
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/staging
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "Host staging" "  HostName $SSH_HOST" "  User $SSH_USER" "  Port $SSH_PORT" \
+            "  IdentityFile ~/.ssh/staging" "  IdentitiesOnly yes" "  BatchMode yes" "  StrictHostKeyChecking yes" > ~/.ssh/config
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # The same version as in local-dev.
+          node-version: 26
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check
+        run: npm run lint
+
+      - name: Build
+        run: |
+          npm run build
+          cp deploy/staging.htaccess dist/.htaccess
+          echo "Uploaded by deploy-staging.yml, which deletes everything else in this folder." > dist/.rwf-admin-site
+
+      # The upload deletes what is not part of this site, and other sites live on the same server.
+      # So it needs a folder that already holds this site, or one with nothing but the hosting panel's own files.
+      - name: Check the folder on the server
+        run: |
+          ssh staging bash -s -- "$SERVER_PATH" <<'SERVER'
+          set -eu
+          [ -d "$1" ] || { echo "STAGING_PATH does not exist on the server."; exit 1; }
+          cd "$1"
+          [ ! -f .rwf-admin-site ] || exit 0
+          other=$(find . -mindepth 1 -maxdepth 1 ! -name .htaccess ! -name .user.ini ! -name php.ini ! -name .well-known ! -name cgi-bin ! -name error_log)
+          [ -z "$other" ] || { echo "STAGING_PATH holds other files, so nothing was uploaded:"; echo "$other" | head -5; exit 1; }
+          SERVER
+
+      # Files before pages: a page must never name a file that is not there yet. Old files go last.
+      - name: Upload the site
+        run: |
+          options=(-rlz --checksum --chmod=D755,F644)
+          rsync "${options[@]}" dist/assets "staging:$SERVER_PATH/"
+          rsync "${options[@]}" --delete-after \
+            --exclude=/.user.ini --exclude=/php.ini --exclude=/.well-known --exclude=/cgi-bin --exclude=error_log \
+            dist/ "staging:$SERVER_PATH/"
+
+      # One request only: a hosting firewall may take more for an attack. /projects exists only through the .htaccess.
+      - name: Check the site
+        run: |
+          answer=$(curl -s -o /dev/null --max-time 30 -w '%{http_code}' "$SITE/projects" || true)
+          case "$answer" in
+            200) echo "The site works." ;;
+            ''|000) echo "::error::No answer from $SITE. The site is uploaded, but a firewall or the network stopped this check. Open it yourself."; exit 1 ;;
+            *) echo "::error::$SITE/projects answered $answer instead of 200."; exit 1 ;;
+          esac
