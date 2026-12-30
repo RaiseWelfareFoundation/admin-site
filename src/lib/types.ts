@@ -4,7 +4,6 @@ export type Money = string
 export type ProjectStatus = 'upcoming' | 'ongoing' | 'completed' | 'cancelled'
 export type ProjectCategory = 'education' | 'service' | 'relief' | 'dawah' | 'general'
 export type AccountType = 'bank' | 'bkash' | 'nagad' | 'cash' | 'gateway' | 'other'
-export type SourceType = 'individual' | 'mosque' | 'event' | 'online' | 'opening' | 'other'
 
 export interface SessionUser {
   id: number
@@ -29,6 +28,29 @@ export interface Options {
   projects: { id: number; title: string }[]
   accounts: { id: number; name: string }[]
   expense_categories: { id: number; name: string }[]
+  donor_kinds: DonorKind[]
+  donation_sources: SourceChoice[]
+}
+
+/** 'person', 'opening', or a type from the API's config file: new ones appear without a change here. */
+export interface DonorKind {
+  key: string
+  label: string
+  needs_source: boolean
+  proof_required: boolean
+}
+export interface SourceChoice {
+  id: number
+  type: string
+  name: string
+}
+/** A giver who is not a user: an organisation, a mosque, an event, an online appeal ... */
+export interface DonationSource extends SourceChoice {
+  type_label: string
+  mobile: string | null
+  is_active: boolean
+  donations: number
+  total_given: Money
 }
 
 interface Person {
@@ -85,9 +107,9 @@ export interface Income {
   overhead_amount: Money
   project: { id: number; title: string }
   account_name: string
-  donor: Person & { id: number }
+  donor: Person & { id: number; type: 'user' | 'source'; kind: string; kind_label: string }
   is_anonymous: boolean
-  source_type: SourceType
+  is_online: boolean
   trx_id: string | null
   note: string | null
   proof_ids: number[]

@@ -6,6 +6,7 @@ import { ErrorNotice } from '@components/ui'
 import { AccountsPage } from '@pages/AccountsPage'
 import { ApproversPage } from '@pages/ApproversPage'
 import { CommitteePage } from '@pages/CommitteePage'
+import { DonationSourcesPage } from '@pages/DonationSourcesPage'
 import { DonorsPage } from '@pages/DonorsPage'
 import { ExpensePage } from '@pages/ExpensePage'
 import { ExpensesPage } from '@pages/ExpensesPage'
@@ -44,6 +45,7 @@ function SignedIn({ user }: { user: SessionUser }) {
         <Route path="online-payments" element={only('payment.verify', <OnlinePaymentsPage />)} />
         <Route path="incomes" element={only('income.view', <IncomesPage mayEnter={may('income.create')} mayVoid={may('income.void')} />)} />
         <Route path="incomes/:id/receipt" element={only('income.view', <ReceiptPage />)} />
+        <Route path="donation-sources" element={only('income.view', <DonationSourcesPage mayEdit={may('income.create')} />)} />
         <Route path="requisitions" element={<RequisitionsPage user={user} />} />
         <Route path="requisitions/:id" element={<RequisitionPage user={user} />} />
         <Route path="expenses" element={only('expense.view', <ExpensesPage mayRelease={may('expense.create')} />)} />

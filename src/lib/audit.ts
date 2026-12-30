@@ -10,7 +10,7 @@ export const TABLE_LABEL: Record<string, string> = {
   incomes: 'আয়', payments: 'পেমেন্ট', pending_collections: 'অমীমাংসিত লগ', requisitions: 'রিকোজিশন', requisition_approvals: 'রিকোজিশনের ভোট', expenses: 'ব্যয়',
   expense_items: 'খরচের বিবরণ', fund_returns: 'ফেরত', expense_categories: 'খরচের খাত', transfers: 'ট্রান্সফার', account_reconciliations: 'ব্যাংক মিল', closed_periods: 'মাস বন্ধ',
   accounts: 'অ্যাকাউন্ট', settings: 'সেটিংস', users: 'ব্যবহারকারী', permissions: 'পারমিশন', role_permissions: 'রোলের পারমিশন', user_permissions: 'ব্যক্তির পারমিশন', approvers: 'অনুমোদনকারী',
-  attachments: 'ফাইল', projects: 'প্রকল্প',
+  attachments: 'ফাইল', projects: 'প্রকল্প', donation_sources: 'দানের উৎস',
 }
 
 /** The checks of v_integrity_check, plus the one for document numbers. */
@@ -21,6 +21,7 @@ export const CHECK_LABEL: Record<string, string> = {
   every_successful_payment_has_income: 'প্রতিটি সফল পেমেন্টের আয় আছে',
   refunded_payment_has_no_income: 'ফেরত দেওয়া পেমেন্টের আয় বাতিল আছে',
   closed_months_unchanged: 'বন্ধ মাসের হিসাব বদলায়নি',
+  every_income_has_its_donor: 'প্রতিটি আয়ের দাতা বা উৎস আছে',
   no_gap_in_document_numbers: 'দলিল নম্বরে কোনো ফাঁক নেই',
 }
 
