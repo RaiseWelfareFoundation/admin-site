@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'react-toastify'
 import { RequisitionForm } from '@components/RequisitionForm'
 import { Stats } from '@components/Stats'
+import { StatsSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, PageTitle, Pagination, Panel, Table, Tabs, TextLink } from '@components/ui'
 import { api } from '@libraries/api'
 import { bn, money, REQUISITION_STATUS } from '@libraries/format'
@@ -33,7 +34,7 @@ export function RequisitionsPage({ user }: { user: SessionUser }) {
         {user.permissions.includes('requisition.create') && <Button onClick={() => setIsAdding(!isAdding)}>{isAdding ? 'বন্ধ করুন' : '+ নতুন রিকোজিশন'}</Button>}
       </PageTitle>
       {isAdding && <Panel title="নতুন রিকোজিশন"><RequisitionForm onSave={create} /></Panel>}
-      <Async state={state}>
+      <Async state={state} skeleton={<StatsSkeleton />}>
         {({ data, meta, counts }) => (
           <>
             <Stats

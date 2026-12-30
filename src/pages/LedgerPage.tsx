@@ -3,6 +3,7 @@ import { DownloadLink } from '@components/DownloadLink'
 import { Form } from '@components/Form'
 import { LedgerTable } from '@components/LedgerTable'
 import { Stats } from '@components/Stats'
+import { StatsSkeleton } from '@components/skeletons'
 import { Async, Fields, PageTitle, Pagination, Panel, SelectField, TextField } from '@components/ui'
 import { toQuery } from '@libraries/formData'
 import { date, KIND_LABEL, money } from '@libraries/format'
@@ -35,7 +36,7 @@ export function LedgerPage() {
           )}
         </Async>
       </Panel>
-      <Async state={state}>
+      <Async state={state} skeleton={<StatsSkeleton />}>
         {({ data, meta, totals, range }) => (
           <>
             <Stats stats={[

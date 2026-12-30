@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
 import { ImageUpload } from '@components/ImageUpload'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, TextArea, TextField } from '@components/ui'
 import { api, fileUrl } from '@libraries/api'
 import { toJson } from '@libraries/formData'
@@ -54,7 +55,7 @@ export function CommitteePage() {
         <Button onClick={() => setIsAdding(!isAdding)}>+ নতুন সদস্য</Button>
       </PageTitle>
       {isAdding && <Panel title="নতুন কমিটি সদস্য"><MemberForm onCancel={() => setIsAdding(false)} onSubmit={async (values) => { await api.post('/admin/committee', values); saved() }} /></Panel>}
-      <Async state={state}>
+      <Async state={state} skeleton={<PanelSkeleton />}>
         {({ data }) => (data.length ? <div className="grid items-start gap-6 xl:grid-cols-2">{data.map((member) => <MemberPanel key={member.id} member={member} onSaved={saved} />)}</div> : <p className="text-muted">এখনো কোনো সদস্য নেই।</p>)}
       </Async>
     </>

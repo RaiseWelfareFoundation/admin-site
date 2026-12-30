@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router'
 import { DownloadLink } from '@components/DownloadLink'
 import { Form } from '@components/Form'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Button, Fields, PageTitle, Panel, SelectField, Table, Tabs, TextField } from '@components/ui'
 import { toQuery } from '@libraries/formData'
 import { bn, date, money, month } from '@libraries/format'
@@ -61,7 +62,7 @@ export function ReportsPage() {
           </Async>
         </Panel>
       </div>
-      <Async state={state}>{({ data }) => <ReportTable report={data} />}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <ReportTable report={data} />}</Async>
     </>
   )
 }

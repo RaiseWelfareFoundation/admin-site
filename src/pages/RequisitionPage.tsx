@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import { toast } from 'react-toastify'
 import { Form, ReasonForm } from '@components/Form'
 import { RequisitionForm } from '@components/RequisitionForm'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, ErrorNotice, PageTitle, Panel, Table, TextField, TextLink } from '@components/ui'
 import { api, asApiError, fileUrl } from '@libraries/api'
 import { bn, date, day, EXPENSE_STATUS, money, REQUISITION_STATUS } from '@libraries/format'
@@ -175,7 +176,7 @@ export function RequisitionPage({ user }: { user: SessionUser }) {
   const { state, reload } = useApi<Data<RequisitionDetails>>(`/admin/requisitions/${encodeURIComponent(id)}`)
   return (
     <>
-      <Async state={state}>{({ data }) => <Details requisition={data} user={user} onDone={(text) => { toast.success(text); reload() }} />}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <Details requisition={data} user={user} onDone={(text) => { toast.success(text); reload() }} />}</Async>
     </>
   )
 }
