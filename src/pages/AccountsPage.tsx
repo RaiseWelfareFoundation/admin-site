@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
 import { ImageUpload } from '@components/ImageUpload'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, SelectField, TextField } from '@components/ui'
 import { api, fileUrl } from '@libraries/api'
 import { METHOD_LABEL, money } from '@libraries/format'
@@ -76,7 +77,7 @@ export function AccountsPage() {
         <Button onClick={() => setIsAdding(!isAdding)}>+ নতুন অ্যাকাউন্ট</Button>
       </PageTitle>
       {isAdding && <Panel title="নতুন অ্যাকাউন্ট"><AccountForm onCancel={() => setIsAdding(false)} onSubmit={async (values) => { await api.post('/admin/accounts', values); saved() }} /></Panel>}
-      <Async state={state}>
+      <Async state={state} skeleton={<PanelSkeleton />}>
         {({ data }) => (data.length ? <div className="grid items-start gap-6 xl:grid-cols-2">{data.map((account) => <AccountPanel key={account.id} account={account} onSaved={saved} />)}</div> : <p className="text-muted">এখনো কোনো অ্যাকাউন্ট নেই।</p>)}
       </Async>
     </>

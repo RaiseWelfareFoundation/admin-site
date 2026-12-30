@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField } from '@components/ui'
 import { api, ApiError, asApiError } from '@libraries/api'
 import { bn, day } from '@libraries/format'
@@ -114,7 +115,7 @@ export function RolesPage() {
   return (
     <>
       <PageTitle title="রোল ও পারমিশন" text="কোন রোল কী করতে পারবে তা এখান থেকে ঠিক হয়" />
-      <Async state={state}>{({ data }) => <><RoleTable data={data} onChanged={reload} /><PersonalPermissions permissions={data.permissions} /></>}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <><RoleTable data={data} onChanged={reload} /><PersonalPermissions permissions={data.permissions} /></>}</Async>
     </>
   )
 }

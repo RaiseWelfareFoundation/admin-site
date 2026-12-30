@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { AuditTable } from '@components/AuditTable'
 import { FileLinks } from '@components/FileLinks'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, PageTitle, Panel, Table } from '@components/ui'
 import { fileUrl } from '@libraries/api'
 import { bn, date, EXPENSE_STATUS, isZero, moment, money, REQUISITION_STATUS, donorKind } from '@libraries/format'
@@ -115,7 +116,7 @@ export function TrailPage() {
   return (
     <>
       <PageTitle title={`লেনদেনের পূর্ণ পথ: ${bn(number)}`} text="কে চেয়েছেন, কে অনুমোদন দিয়েছেন, টাকা কোথায় গেছে, প্রমাণ কী" />
-      <Async state={state}>
+      <Async state={state} skeleton={<PanelSkeleton />}>
         {({ data }) => (
           <>
             {data.requisition && <Request requisition={data.requisition} />}

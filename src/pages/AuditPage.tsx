@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router'
 import { AuditTable } from '@components/AuditTable'
 import { Form } from '@components/Form'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Fields, PageTitle, Pagination, Panel, SelectField, TextField } from '@components/ui'
 import { CHECK_LABEL } from '@libraries/audit'
 import { toQuery } from '@libraries/formData'
@@ -17,7 +18,7 @@ export function AuditPage() {
   return (
     <>
       <PageTitle title="অডিট লগ" text="কে, কখন, কী বদলেছেন সব এখানে লেখা থাকে। লগ শুধু বাড়ে, বদলানো বা মোছা যায় না" />
-      <Async state={state}>
+      <Async state={state} skeleton={<PanelSkeleton />}>
         {({ data, meta, checks, people }) => (
           <>
             <Panel title="সিস্টেমের নিজের পরীক্ষা">

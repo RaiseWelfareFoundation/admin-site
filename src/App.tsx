@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { ToastContainer } from 'react-toastify'
 import { AdminLayout } from '@components/AdminLayout'
-import { ErrorNotice } from '@components/ui'
+import { Logo } from '@components/Logo'
+import { ErrorNotice, Loading } from '@components/ui'
 import { AccountsPage } from '@pages/AccountsPage'
 import { ApproversPage } from '@pages/ApproversPage'
 import { CommitteePage } from '@pages/CommitteePage'
@@ -68,7 +69,7 @@ function SignedIn({ user }: { user: SessionUser }) {
 
 export default function App() {
   const { user } = useSession()
-  if (user === undefined) return <p role="status" className="p-8 text-muted">লোড হচ্ছে…</p>
+  if (user === undefined) return <Loading isStill><div className="flex min-h-screen items-center justify-center bg-brand-deep px-5"><Logo /></div></Loading>
   return (
     <>
       <Routes>

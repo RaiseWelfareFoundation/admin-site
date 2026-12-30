@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
 import { Logo } from '@components/Logo'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Button, ErrorNotice, PageTitle, TextLink } from '@components/ui'
 import { date, METHOD_LABEL, money } from '@libraries/format'
 import type { Data, Receipt } from '@libraries/types'
@@ -34,7 +35,7 @@ export function ReceiptPage() {
   return (
     <>
       <div className="print:hidden"><PageTitle title="রসিদ" text="ছাপুন অথবা PDF হিসেবে সংরক্ষণ করুন"><div className="flex items-center gap-4"><TextLink to="/incomes">← আয়</TextLink><Button size="small" onClick={() => window.print()}>প্রিন্ট বা PDF</Button></div></PageTitle></div>
-      <Async state={state}>{({ data }) => <Paper receipt={data} />}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <Paper receipt={data} />}</Async>
     </>
   )
 }

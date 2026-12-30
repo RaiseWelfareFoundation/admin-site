@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
 import { Stats } from '@components/Stats'
+import { StatsSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, Fields, PageTitle, Pagination, Panel, SelectField, Table, Tabs, TextField, TextLink } from '@components/ui'
 import { api } from '@libraries/api'
 import { withoutEmptyFiles } from '@libraries/formData'
@@ -74,7 +75,7 @@ export function ExpensesPage({ mayRelease }: { mayRelease: boolean }) {
         {mayRelease && <Button onClick={() => setIsAdding(!isAdding)}>{isAdding ? 'বন্ধ করুন' : '+ নতুন ফান্ড রিলিজ'}</Button>}
       </PageTitle>
       {mayRelease && isAdding && <Panel title="নতুন ফান্ড রিলিজ"><NewRelease chosen={chosen} /></Panel>}
-      <Async state={state}>
+      <Async state={state} skeleton={<StatsSkeleton />}>
         {({ data, meta, totals }) => (
           <>
             <Stats stats={[
