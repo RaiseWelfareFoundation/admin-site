@@ -92,10 +92,38 @@ export function Badge({ tone, children }: { tone: 'good' | 'wait' | 'bad' | 'pla
   return <span className={`inline-block rounded-full px-3 py-0.5 text-sm font-semibold whitespace-nowrap ${tones[tone]}`}>{children}</span>
 }
 
-export function Async<T>({ state, children }: { state: Loadable<T>; children: (data: T) => ReactNode }) {
+/** One grey line or box of a skeleton. */
+export function Bar({ className = 'h-4' }: { className?: string }) {
+  return <span className={`block max-w-full rounded-md bg-line ${className}`} />
+}
+
+/**
+ * Stands in for content that is still loading. It takes its space at once but turns grey only after a moment, so a quick
+ * answer never flickers. Only a screen reader is told in words.
+ */
+export function Loading({ isStill = false, children }: { isStill?: boolean; children: ReactNode }) {
+  return (
+    <div role="status" className="relative print:hidden">
+      <span className="sr-only">লোড হচ্ছে…</span>
+      <div aria-hidden="true" className="transition-opacity delay-200 duration-300 starting:opacity-0"><div className={isStill ? '' : 'motion-safe:animate-pulse'}>{children}</div></div>
+    </div>
+  )
+}
+
+/** A table or form inside a panel. */
+export function SkeletonRows() {
+  return (
+    <div className="flex flex-col gap-5">
+      <Bar className="h-10" />
+      {[1, 2, 3, 4, 5].map((row) => <div key={row} className="flex gap-6"><Bar className="h-4 w-1/2" /><Bar className="h-4 w-1/4" /><Bar className="h-4 w-1/6" /></div>)}
+    </div>
+  )
+}
+
+export function Async<T>({ state, skeleton = <SkeletonRows />, children }: { state: Loadable<T>; skeleton?: ReactNode; children: (data: T) => ReactNode }) {
   switch (state.status) {
     case 'loading':
-      return <p role="status" className="py-4 text-muted">লোড হচ্ছে…</p>
+      return <Loading>{skeleton}</Loading>
     case 'error':
       return <ErrorNotice>{state.error.message}</ErrorNotice>
     case 'ready':

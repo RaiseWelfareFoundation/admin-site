@@ -3,7 +3,8 @@ import { useParams } from 'react-router'
 import { toast } from 'react-toastify'
 import { FileLinks } from '@components/FileLinks'
 import { Form, ReasonForm } from '@components/Form'
-import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, Table, TextField, TextLink } from '@components/ui'
+import { PanelSkeleton } from '@components/skeletons'
+import { Async, Badge, Button, ErrorNotice, Fields, PageTitle, Panel, SelectField, SkeletonRows, Table, TextField, TextLink } from '@components/ui'
 import { api, asApiError } from '@libraries/api'
 import { withoutEmptyFiles } from '@libraries/formData'
 import { date, EXPENSE_STATUS, isZero, money, today } from '@libraries/format'
@@ -64,7 +65,7 @@ function Explain({ expense, mayAddCategory, onSaved }: { expense: ExpenseDetails
         <Button size="small" variant={open === 'return' ? 'primary' : 'chip'} onClick={() => setOpen('return')}>ফেরত জমা দিন</Button>
         {mayAddCategory && <Button size="small" variant={open === 'category' ? 'primary' : 'chip'} onClick={() => setOpen('category')}>+ নতুন খাত</Button>}
       </div>
-      <Async state={state}>
+      <Async state={state} skeleton={open && <SkeletonRows />}>
         {({ data }) => (
           <>
             {open === 'item' && <ItemForm expense={expense} options={data} onSaved={onSaved} />}
@@ -181,7 +182,7 @@ export function ExpensePage({ mayExplain, mayVoid, mayAddCategory }: { mayExplai
   const { state, reload } = useApi<Data<ExpenseDetails>>(`/admin/expenses/${encodeURIComponent(id)}`)
   return (
     <>
-      <Async state={state}>{({ data }) => <Details expense={data} mayExplain={mayExplain} mayVoid={mayVoid} mayAddCategory={mayAddCategory} onDone={(text) => { toast.success(text); reload() }} />}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <Details expense={data} mayExplain={mayExplain} mayVoid={mayVoid} mayAddCategory={mayAddCategory} onDone={(text) => { toast.success(text); reload() }} />}</Async>
     </>
   )
 }

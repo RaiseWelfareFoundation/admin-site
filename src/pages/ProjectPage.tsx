@@ -4,6 +4,7 @@ import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
 import { ImageUpload } from '@components/ImageUpload'
 import { ProjectForm } from '@components/ProjectForm'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Button, PageTitle, Panel, TextArea, TextField, TextLink } from '@components/ui'
 import { api, fileUrl } from '@libraries/api'
 import { date, today } from '@libraries/format'
@@ -48,7 +49,7 @@ export function ProjectPage({ mayEdit }: { mayEdit: boolean }) {
   const saved = () => { toast.success('সংরক্ষণ হয়েছে।'); reload() }
 
   return (
-    <Async state={state}>
+    <Async state={state} skeleton={<PanelSkeleton />}>
       {({ data: project }) => (
         <>
           <PageTitle title={project.title} text={project.kind === 'fund' ? 'তহবিল' : 'প্রকল্প'}><TextLink to="/projects">← সব প্রকল্প</TextLink></PageTitle>

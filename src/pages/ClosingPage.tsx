@@ -3,6 +3,7 @@ import { toast } from 'react-toastify'
 import { DownloadLink } from '@components/DownloadLink'
 import { FileLinks } from '@components/FileLinks'
 import { Form } from '@components/Form'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, Checkbox, Fields, PageTitle, Panel, Table, TextField, TextLink } from '@components/ui'
 import { api } from '@libraries/api'
 import { withoutEmptyFiles } from '@libraries/formData'
@@ -107,7 +108,7 @@ export function ClosingPage({ mayMatch, mayClose, mayDownload }: { mayMatch: boo
   return (
     <>
       <PageTitle title="ব্যাংক মিল ও মাস বন্ধ" text="প্রতি মাসে ব্যাংকের কাগজের সঙ্গে আমাদের হিসাব মিলিয়ে মাস বন্ধ করা হয়" />
-      <Async state={state}>
+      <Async state={state} skeleton={<PanelSkeleton />}>
         {({ data: { status, closed } }) => (
           <>
             {status && !status.checks.has_ended && <p className="text-muted">{month(status.month)} এখনো চলছে। মাস শেষ হলে মেলানো ও বন্ধ করা যাবে।</p>}

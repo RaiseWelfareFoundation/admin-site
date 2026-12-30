@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@components/Form'
+import { PanelSkeleton } from '@components/skeletons'
 import { Async, Badge, Button, Checkbox, PageTitle, Pagination, Panel, SelectField, TextField } from '@components/ui'
 import { api, asApiError, galleryPhotoUrl } from '@libraries/api'
 import { toJson } from '@libraries/formData'
@@ -103,7 +104,7 @@ export function GalleryPage() {
   return (
     <>
       <PageTitle title="গ্যালারি" text="ছবি ও ইউটিউব ভিডিও যোগ করুন। সরাতে চাইলে গোপন করুন: রেকর্ড থেকে যায়, সাইটে দেখা যায় না" />
-      <Async state={state}>{({ data }) => <Content projects={data.projects} />}</Async>
+      <Async state={state} skeleton={<PanelSkeleton />}>{({ data }) => <Content projects={data.projects} />}</Async>
     </>
   )
 }

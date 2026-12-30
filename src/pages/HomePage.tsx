@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { LedgerTable } from '@components/LedgerTable'
 import { menuFor } from '@components/menu'
 import { Stats } from '@components/Stats'
+import { StatsSkeleton } from '@components/skeletons'
 import { Async, Badge, PageTitle, Panel, Table, TextLink } from '@components/ui'
 import { bn, money, STATUS_LABEL } from '@libraries/format'
 import type { Dashboard, Data, SessionUser } from '@libraries/types'
@@ -19,7 +20,7 @@ function Summary({ user }: { user: SessionUser }) {
   const { state } = useApi<Data<Dashboard>>('/admin/dashboard')
   const linkIf = (permission: string, to: string) => (user.permissions.includes(permission) ? to : undefined)
   return (
-    <Async state={state}>
+    <Async state={state} skeleton={<StatsSkeleton />}>
       {({ data: { collected, spent, position, waiting, accounts, operating, projects, recent } }) => (
         <>
           <Stats stats={[
