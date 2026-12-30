@@ -1,10 +1,15 @@
-import type { AccountType, ExpenseStatus, LedgerKind, Money, ProjectCategory, ProjectStatus, RequisitionStatus, SourceType } from '@libraries/types'
+import type { AccountType, ExpenseStatus, Income, LedgerKind, Money, ProjectCategory, ProjectStatus, RequisitionStatus } from '@libraries/types'
 
 const DIGITS = '০১২৩৪৫৬৭৮৯'
 const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর']
 
 export function bn(value: string | number): string {
   return String(value).replace(/\d/g, (digit) => DIGITS[Number(digit)])
+}
+
+/** Who gave it; the website is named because its money comes by the payment gateway. */
+export function donorKind({ donor, is_online }: Pick<Income, 'donor' | 'is_online'>): string {
+  return is_online ? `${donor.kind_label} · ওয়েবসাইট` : donor.kind_label
 }
 
 /** "310000.00" -> "৳৩,১০,০০০". Works on the text itself, so no amount is ever rounded. */
@@ -41,15 +46,6 @@ export const METHOD_LABEL: Record<AccountType, string> = {
   nagad: 'নগদ',
   cash: 'হাতে হাতে',
   gateway: 'অনলাইন',
-  other: 'অন্যান্য',
-}
-
-export const SOURCE_LABEL: Record<SourceType, string> = {
-  individual: 'ব্যক্তি',
-  mosque: 'মসজিদ',
-  event: 'অনুষ্ঠান',
-  online: 'ওয়েবসাইট',
-  opening: 'প্রারম্ভিক জের',
   other: 'অন্যান্য',
 }
 

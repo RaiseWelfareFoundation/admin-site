@@ -4,7 +4,7 @@ import { AuditTable } from '@components/AuditTable'
 import { FileLinks } from '@components/FileLinks'
 import { Async, Badge, PageTitle, Panel, Table } from '@components/ui'
 import { fileUrl } from '@libraries/api'
-import { bn, date, EXPENSE_STATUS, isZero, moment, money, REQUISITION_STATUS, SOURCE_LABEL } from '@libraries/format'
+import { bn, date, EXPENSE_STATUS, isZero, moment, money, REQUISITION_STATUS, donorKind } from '@libraries/format'
 import type { Data, Entry, ExpenseDetails, Income, RequisitionDetails, Trail, Transfer } from '@libraries/types'
 import { useApi } from '@libraries/useApi'
 
@@ -90,7 +90,7 @@ function IncomeFacts({ income }: { income: Income }) {
       <Voided entry={income} />
       <Facts facts={[
         ['দাতা', income.donor.full_name ?? income.donor.mobile ?? 'অজ্ঞাতনামা'], ['টাকা', money(income.amount)], ['কবে এসেছে', date(income.received_on)], ['প্রকল্প', income.project.title],
-        ['অ্যাকাউন্ট', income.account_name], ['পরিচালনা (১৫%)', money(income.overhead_amount)], ['উৎস', SOURCE_LABEL[income.source_type]], ['TrxID', income.trx_id ?? '—'],
+        ['অ্যাকাউন্ট', income.account_name], ['পরিচালনা (১৫%)', money(income.overhead_amount)], ['দাতার ধরন', donorKind(income)], ['TrxID', income.trx_id ?? '—'],
         ['নোট', income.note ?? '—'], ['কে লিখেছেন', income.created_by ?? '—'],
       ]} />
     </Panel>
